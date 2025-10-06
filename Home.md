@@ -1,10 +1,13 @@
-Welcome to the pcb_front_end wiki!
+Documentation for the Receive Path Project.
+
+Work in progress...
 
 Sections:
 - [Background/motivations](Background)
-- Design decisions
-- Existing RX path, interfacing w/ tx's
-- Version 1
-- Version 2
-- Version 3
-- Version 4
+- [Design](Design)
+- [Usage](Usage)
+- [Version 0 - Pre-amp plate](Version 0)
+- [Version 1](Version 1)
+- [Version 2](Version 2)
+- [Version 3](Version 3)
+- [Version 4](Version 4)
