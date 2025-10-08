@@ -1,4 +1,4 @@
-# Version 2
+# Version 4
 
 <p align="center">
   <picture>
@@ -71,4 +71,11 @@
     <b>Figure 5:</b> RX Path v4.2 Board Renders
   </div>
 </p>
+
+
+
+## Schematic
+
+![receive_path_schematic_page-0001](https://github.com/user-attachments/assets/b89f9ddd-950c-4b6d-8fa0-a19a49783ebf)
+![receive_path_schematic_page-0002](https://github.com/user-attachments/assets/98c00016-8000-4d5e-82af-bba33d744fa6)
 
