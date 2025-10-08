@@ -14,11 +14,11 @@
   <div align="center" style="display: inline-block; text-align: center;">
     <img alt="render_v1_front" 
          src="https://github.com/user-attachments/assets/582dfb4a-2611-45d5-bbc1-410a5f01a61b" 
-         height="400" 
+         width="400" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <img alt="render_v1_back" 
          src="https://github.com/user-attachments/assets/23df8d03-ed48-4223-8cda-2e8681032159" 
-         height="400" 
+         width="400" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
     <b>Figure 2:</b> RX Path v1 Board Renders
