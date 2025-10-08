@@ -65,6 +65,12 @@
 </p>
 
 
+## Design
+The second revision added two more RF components, new power regulator chips, and several other small changes, resulting in a much more complex circuit over the previous version. The major changes introduced in the second version are:
+- A second low-noise amplifier to increase the overall gain of the circuit
+- A variable attenuator to modify the gain of the circuit and the required supporting logic circuitry to control the attenuator
+- A switching power regulator, replacing the old linear regulators
+- 
 
 
 
