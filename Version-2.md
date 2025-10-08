@@ -63,3 +63,13 @@
     <b>Figure 2:</b> RX Path v2.3 Board Renders
   </div>
 </p>
+
+
+
+
+
+## Schematics
+![receive_path_schematic_v2 3_page-0001](https://github.com/user-attachments/assets/a185eadd-4bea-4928-bff2-a6962f2c9374)
+![receive_path_schematic_v2 3_page-0002](https://github.com/user-attachments/assets/dc51f09b-6a8c-4202-8a81-0cb43edd0ac4)
+![receive_path_schematic_v2 3_page-0003](https://github.com/user-attachments/assets/67d443ca-c4f9-4943-8b4b-dfa3da706d48)
+
