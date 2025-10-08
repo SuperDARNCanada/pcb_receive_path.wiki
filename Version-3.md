@@ -25,3 +25,9 @@
     <b>Figure 2:</b> RX Path v3.0 Board Renders
   </div>
 </p>
+
+## Schematic
+
+![receive_path_schematic_v3 0_page-0001](https://github.com/user-attachments/assets/d2094c40-ad3a-4826-b757-e7bb621b8d15)
+![receive_path_schematic_v3 0_page-0002](https://github.com/user-attachments/assets/8aadfacb-7142-4f1d-8d75-e9def1504788)
+
