@@ -103,5 +103,7 @@ Specific testing steps taken:
   - Isolation: ~58 dB
   - VSWR: < 1.4
 
+## Schematic
 
+![receive_path_schematic_v1 1_page-0001](https://github.com/user-attachments/assets/af205935-9eb5-42c1-8db9-214f326f8e86)
 
