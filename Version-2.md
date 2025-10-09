@@ -88,13 +88,14 @@ Finally, RF test points were added to assist with circuit debugging. These "test
 
 Since the test points are directional, each RF device that you probe requires one test point on each end (input and output). This wasn't known until following revisions, so for v2.1 there is only one RF test point between each RF device. v2.2 and later all include the correct orientation of test points. Documentation is available [here](https://media.digikey.com/pdf/Data%20Sheets/Hirose%20PDFs/MS-156C.pdf).
 
+
 ### Power
 A power budget was completed for version 2 to select the best possible power supply circuitry. Version 1 used linear voltage regulators to convert the 15V input voltage to 8V and 5V rails. This method works, but with the change to the amplifiers no longer requiring an 8V power rail, a more efficient system was needed. 
 
 For analysis and comparison purposes, a fixed 5V switching-mode power supply was selected: [LM2597HVM-5.0/NOPB](https://www.ti.com/lit/ds/symlink/lm2597hv.pdf). The following devices were compared for efficiency:
 - Fixed 8V linear regulator (from v1 board)
 - Fixed 5V linear regulator (from v1 board)
-- Switching-mode 5V to -5V regulator (from v1 board)
+- Switching-mode 5V to -5V inverter (from v1 board)
 - Fixed 3V linear regulator (for new buffer circuit in v2)
 - Fixed 5V switching mode power supply (new to v2 board)
 
@@ -128,7 +129,60 @@ Following the power budget analysis, the following voltage regulator devices wer
   - FLAG and DELAY ports left unconnected
   - Shutdown/soft-start pin fixed to 3.7V following datasheet suggestion
   - Selected C_IN, C_OUT, Output diode, and inductor following the datasheet design guide
-- 
+- [MCP1700T-300](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Data-Sheet-20001826F.pdf) 3V fixed output linear regulator. Used for the newly added logic buffer circuit. Since the voltage drop is only 2V, efficiency isn't as much of a problem.
+- [MAX871EUK+T](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX870-MAX871.pdf) Switching-mode voltage inverter. Used for RF switch, same as v1.
+
+
+### RF Circuit Characteristics
+Using information from the RF components datasheets, various RF characteristics of the circuit as a whole were calculated. These characteristics are:
+- Input Return Loss and VSWR
+- Output Return Loss and VSWR
+- Insertion Loss / Gain (S21 during RX mode)
+- Isolation (S21 during TX mode)
+- Noise Figure
+- Attenuation
+
+These calculations are shown below in Figure 8.
+
+<p align="center">
+  <img alt="rf_characteristics" src="https://github.com/user-attachments/assets/d71195b1-062a-45a9-af06-8f1bda3692c5" />
+  <br>
+  Figure 8: RF Circuit Characteristics
+</p>
+
+The calculations were done with the Low-Power T/R (LPTR) switch, as it is part of the overall receive path. Summary:
+- Gain range: 14.1 dB to 45.6 dB
+- Isolation: 202 dB
+- VSWR: 1.74
+- Noise Figure: 1.1 dB
+
+
+### Other circuit changes
+- 0.1 uF bypass capacitors were added near the DC power input of several chips on the board.
+- Changes some capacitor values of circuit components that were similar to reduce the part count
+
+
+### Board Layout
+The PCB was designed with the same principles as the v1 board. The main change is that a ground fill was added to the top layer of the board, so via stitching would work properly to reduce EMI.
+
+### Testing
+The more complex circuit led to some difficulties with soldering and assembly. Issues that arose with assembly:
+- Tantalum capacitors were soldered with incorrect polarity. These capacitors and the diodes all have markings indicating the cathode, and must be placed in the correct orientation. Because of the issue, the 500 mA fuse blew.
+- RF test points are mono-directional. They must be oriented a specific way for the RF test probe to work correctly.
+- Some small form factor chips were difficult to solder correctly, with pins shorting together initially. 
+
+After verifying that the circuit was assembled correctly, the power regulation system was tested and verified to work with a multimeter. Next, the gain of the circuit was measured with a VNA to check that the amplifiers were working correctly. They were not. 
+
+The gain of the whole circuit was measured to be only 10 dB (the expected gain is closer to 50 dB). Measuring the amplifiers individually, it was found that they only had 5 dB of gain. The following testing attempts were made:
+- The individual amplifier chips were replaced, and the amplifier was swapped into a v1 board to verify that the amplifier itself was not faulty. 
+- Modifying the attenuator worked correctly - the gain at max attenuation was -18 dB, min attenuation was +10 dB, giving a full range of 28 dB attenuation.
+- Rebuilt the circuit on a second PCB to verify that manufacturing defects were not the issue.
+- Built a modified subsection of the circuit, only assembling the individual amplifier circuits on the PCB. All other components were left off the board, even the power regulators. Power was provided to the amplifiers via the +5V test point, and the circuit was measured with a VNA using the test points surrounding the amplifiers. The results showed that both the first and second amplifier PCB traces gave the same results, with the amplifiers only providing 10 dB gain, when 24 dB is expected for each.
+- Tested the circuit as a whole again, this time with an oscilloscope. A 25 mVpp 12 MHz signal was input into the circuit, and a separate high voltage probe was used to probe the circuit at various spots. The goal was to find any spurious signals in the TR signal or DC lines. This test didn't find anything immediately wrong with the circuit.
+
+Following these tests, the issue was believed to be in the circuit layout of the PCB, not the components themselves. The next step would be to redesign the PCB.
+
+
 
 # Schematics
 ![receive_path_schematic_v2 3_page-0001](https://github.com/user-attachments/assets/a185eadd-4bea-4928-bff2-a6962f2c9374)
