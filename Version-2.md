@@ -88,13 +88,47 @@ Finally, RF test points were added to assist with circuit debugging. These "test
 
 Since the test points are directional, each RF device that you probe requires one test point on each end (input and output). This wasn't known until following revisions, so for v2.1 there is only one RF test point between each RF device. v2.2 and later all include the correct orientation of test points. Documentation is available [here](https://media.digikey.com/pdf/Data%20Sheets/Hirose%20PDFs/MS-156C.pdf).
 
-### Power 
+### Power
+A power budget was completed for version 2 to select the best possible power supply circuitry. Version 1 used linear voltage regulators to convert the 15V input voltage to 8V and 5V rails. This method works, but with the change to the amplifiers no longer requiring an 8V power rail, a more efficient system was needed. 
+
+For analysis and comparison purposes, a fixed 5V switching-mode power supply was selected: [LM2597HVM-5.0/NOPB](https://www.ti.com/lit/ds/symlink/lm2597hv.pdf). The following devices were compared for efficiency:
+- Fixed 8V linear regulator (from v1 board)
+- Fixed 5V linear regulator (from v1 board)
+- Switching-mode 5V to -5V regulator (from v1 board)
+- Fixed 3V linear regulator (for new buffer circuit in v2)
+- Fixed 5V switching mode power supply (new to v2 board)
+
+The comparison is shown below in Figure 6:
+
+<p align="center">
+  <img alt="image" src="https://github.com/user-attachments/assets/2365afd4-5564-4c47-ae97-21e20fe2f2fa" />
+  <br>
+  Figure 6: Power Budget - Efficiency
+</p>
+
+The main attributes compared are:
+- Efficiency: For linear regulators, this is calculated as $&eta; = \frac{V_{out}}{V_{in}}$. For switching regulators, the efficiency is listed in their respective datasheets
+- Max Power Produced: This is how much power the device would produce when generating the maximum output current. For linear regulators, this is calculated as $P=(V_{in}-V_{out}) \cdot I_{out} $. For switching regulators, this is $P=V_{out} \cdot I_{out} \cdot &eta;$. 
+- Max Power Dissipated: This is how much power the device can handle during regular operation. Each device has a different thermal constant, determining how well it dissipates power. The final value is calculated assuming the device must be cooled from the maximum operating temperature to room temperature.
+
+For efficiency, it is clear that the switching mode supplies are much more efficient than the linear power supplies. The calculations of power produced and power dissipated confirm that all devices can operate properly in the circuit.
+
+The next analysis done was a current production budget. Each power regulator has a certain amount of current it can supply to powered devices. Before selecting a regulator, it must be confirmed that the regulator can supply enough current to the circuit for proper operation. The current consumption budget is shown below in Figure 7.
 
 <p align="center">
   <img alt="image" src="https://github.com/user-attachments/assets/70b0739f-fe00-4866-98c7-a516214acbd6" />
   <br>
-  Figure 6: Version 2 Power Budget
+  Figure 7: Power Budget - Current Supply
 </p>
+
+All current consumption/production values were gathered from the respective datasheets. The current supply budget shows that the current draw from devices on each voltage line is well below the maximum supplied from each regulator. The low-noise amplifiers are the largest current draw, pulling 150 mA each in peak operation, but this is well below the 500 mA supplied by the 5V fixed switching-mode voltage regulator. **Note:** In regular operation, the current draw will likely be much lower than the listed maximum values.
+
+Following the power budget analysis, the following voltage regulator devices were selected:
+- [LM2597HVM-5.0/NOPB](https://www.ti.com/lit/ds/symlink/lm2597hv.pdf) 5V fixed output switching mode voltage regulator. Design decisions:
+  - FLAG and DELAY ports left unconnected
+  - Shutdown/soft-start pin fixed to 3.7V following datasheet suggestion
+  - Selected C_IN, C_OUT, Output diode, and inductor following the datasheet design guide
+- 
 
 # Schematics
 ![receive_path_schematic_v2 3_page-0001](https://github.com/user-attachments/assets/a185eadd-4bea-4928-bff2-a6962f2c9374)
