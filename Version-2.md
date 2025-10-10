@@ -180,7 +180,62 @@ The gain of the whole circuit was measured to be only 10 dB (the expected gain i
 - Built a modified subsection of the circuit, only assembling the individual amplifier circuits on the PCB. All other components were left off the board, even the power regulators. Power was provided to the amplifiers via the +5V test point, and the circuit was measured with a VNA using the test points surrounding the amplifiers. The results showed that both the first and second amplifier PCB traces gave the same results, with the amplifiers only providing 10 dB gain, when 24 dB is expected for each.
 - Tested the circuit as a whole again, this time with an oscilloscope. A 25 mVpp 12 MHz signal was input into the circuit, and a separate high voltage probe was used to probe the circuit at various spots. The goal was to find any spurious signals in the TR signal or DC lines. This test didn't find anything immediately wrong with the circuit.
 
-Following these tests, the issue was believed to be in the circuit layout of the PCB, not the components themselves. The next step would be to redesign the PCB.
+Following these tests, the issue was believed to be in the circuit layout of the PCB, not the components themselves. The next step was to redesign the PCB and hopefully eliminate the issues.
+
+## Version 2.2
+### Design
+This revision was very similar to the previous one. The changes to the circuit were:
+- Additional RF test points were added so each RF component could be probed properly (test points are not bi-directional)
+- A TVS diode was added to the input pins to protect against ESD
+- A MOSFET chip was added to protect against incorrect polarity of the power and ground input pins (i.e. if power was connected to ground and vice versa)
+
+The PCB layout was different than version 2.1, but not significantly. The only real change was the positioning of each component. The hope was that by positioning the components differently, the issue with the amplifiers would sort itself out.
+
+### Testing 
+The same tests as version 2.1 were conducted, and the result was the same. The version 2.2 board also did not work as expected, and had the same issues with each amplifier not amplifying to the required level. 
+
+Next steps would need to make more deliberate changes to the circuit to fix this circuit.
+
+
+## Version 2.3
+### Design
+The goal for this revision was to make a circuit that is easily debuggable, while incorporating improvements suggested by people who were consulted. Design changes made are detailed below.
+
+#### T/R signal receiver
+The previous differential signal receiver, the sn25182D chip, is at its end-of-life, and needed to be replaced. The replacement selected is the [AM26LS32A](https://www.ti.com/lit/ds/symlink/am26ls32a.pdf) quad differential receiver. The circuit diagram is shown below:
+
+<p align="center">
+  <img width="600" alt="differential receiver circuit" src="https://github.com/user-attachments/assets/1938e2c7-af01-458a-b0f7-8ec10c5bc327" />
+  <br>
+  Figure 9: Differential Signal Receiver
+</p>
+
+Design decisions:
+- 50&Omega; resistor added to T/R input as termination for the twisted pair cable input into the board. This was calculated using measurements of the typical twisted pair cable we use.
+- 0.1 &mu;F de-coupling capacitor added to DC power input
+- Receiver set to active high
+- The !TR logic is created by swapping the TR+ and TR- inputs to the receiver - no need for an inverter circuit anymore.
+
+#### Power regulator noise
+An optional post-ripple filter was added to the output of the 5V switching-mode regulator. This filter will hopefully remove any noise that might have been in the 5V voltage rails. The circuitry for this was based on the datasheet of the regulator.
+
+#### Debugging improvements
+The following small changes were added to the circuit to make it easier to debug and modify the circuit while testing:
+- Test point pads for all attenuator control signals
+- Optional short circuit paths around each RF component. In regular operation these are left open, but the can be short circuited by using a 0&Omega; resistor.
+- Added 0&Omega; resistors to the RF path between each RF component. These resistors can be removed to isolate components during testing. In these cases, the components can be measured using their respective RF test points.
+
+#### Board layout changes
+- The board was made larger to allow for more space between components for easier soldering
+- The switching-mode voltage regulator is now located ~30 board widths away from the RF path traces
+- No logic signals cross the RF path traces
+- Increased trace width across the board
+- Increased the number of vias connecting the top and bottom ground planes
+- Limited the number of via signal crossovers as much as possible
+- Added extra +5V and !TR test points close to amplififers to monitor signal noise near the chips
+
+
+### Testing
 
 
 
