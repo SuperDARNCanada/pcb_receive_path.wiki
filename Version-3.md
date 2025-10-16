@@ -53,6 +53,33 @@ The main circuit schematic changes are as follows:
 - A second RF limiter was added to the output of the circuit. The goal was to keep the circuit output < 10 dBm at all times, to protect the N200s connected to it. The selected limiter was [RLM-33-2W+](https://www.minicircuits.com/pdfs/RLM-33-2W+.pdf)
 
 ## Circuit Protection Analysis
+Once concern of any receive path circuitry is the protection of the devices both within the circuitry and after the output of the board (i.e. the N200s). The v2.3 design only has a single limiter on the input, with no circuit protection anywhere else along the RF path. The low-noise amplifiers may output a signal that could damage subsequent components, which is undesired. To prevent this, an in-depth analysis of the RF power at each point along the RX path was done. 
+
+First, the following measurements of each RF component must be determined from their respective datasheets:
+- Insertion loss in both RX and TX modes (i.e. gain and isolation)
+- The max power input a component can operate at.
+- The max power a component will output. If a component is outputting anything higher than this power, it indicates that distortion/clipping is occurring to the signal. We want the circuit to operate well away from this situation.
+
+The power level after each component is calculated in one of two ways:
+1. Adding the insertion loss of the component to the input power, or
+2. Measuring the output power from the datasheet if the input power puts the component in the regime where distortion could occur.
+
+This calculation is done for several different input power levels, showing for what input power levels the circuit will operate correctly. For the limiters, input powers within their limiting region were taken from the datasheet.
+
+This analysis was first done for the v2.3 components, shown below. The boxes highlighted in yellow indicate components operating past its regular operating levels, indicating that distortion/compression of the output would likely occur.
+
+<p align="center">
+  <img alt="v2.3 power analysis" src="https://github.com/user-attachments/assets/e572c525-f557-46a9-84f4-5d65048818c2" />
+  <br>
+  Figure 3: Circuit power analysis for v2.3 board
+</p>
+
+For the v2.3 RF components, the following issues arise:
+- The output power for all input levels is above 10 dBm, and thus above the operating input power of the N200s
+- Additionally, the first RF switch is outputting its maximum operating power, indicating that distortion would occur. 
+
+To improve upon this, two components were added:
+- A limiter on the output of the circuit to keep the output of the circuit within the 10 dBm limit of the N200s. The device chosen was [RLM-33-2W+](https://www.minicircuits.com/pdfs/RLM-33-2W+.pdf?srsltid=AfmBOopENgJt5_2VIyuMFYTHtZuxuOqBmkww32RQXLM11-taPFvuVR92)
 
 
 # Testing
