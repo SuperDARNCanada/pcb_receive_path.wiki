@@ -10,8 +10,30 @@
 </p>
 
 
-# Renders
 
+
+# Overview
+The second version added two more RF components, new power regulator chips, and several other small changes, resulting in a much more complex circuit than the previous version. The major changes introduced in the second version are:
+- A second low-noise amplifier to increase the overall gain of the circuit. Changed to amplifiers using 5V power to simplify power regulation 
+- A variable attenuator to modify the gain of the circuit and the required supporting logic circuitry to control the attenuator
+- A switching power regulator, replacing the old linear regulators
+- RF test points, allowing for VNA measurements of individual components on the RF path
+- Circuit protection against ESD and reverse polarity power input
+
+This version had difficulties with the board layout, requiring several revisions before the circuit worked as expected. Each revision made slight changes to the circuit schematics and board layout in an attempt to create a working design. Below is a summary of the testing results:
+- Some components introduce signal distortion above a certain power level. Special consideration should be taken in future designs to ensure regular operation does not introduce distortion.
+- The low-noise amplifier selected did not have fast enough on/off switching capabilities, so future designs will not use an amp that can turn on/off
+- Since the amplifiers cannot turn off, a second switch was added in testing to provide the required circuit suppression in TX mode. Future designs should include this second switch.
+- The variable attenuator seemed to limit the gain of each low-noise amplifier - once removing the attenuator from the circuit, each amplifier increased its respective gain by 2-3 dB. Future designs should use a simple fixed attenuator instead, as the variable attenuator greatly increased the complexity of the circuit.
+- The overall gain of the circuit without the attenuator is >45 dB. This is much higher than the existing system - future designs should limit the gain to 35 dB
+
+Each revision will be discussed in detail below, going into the design and testing for each one.
+
+
+
+
+# Version 2.1
+## Render
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
     <img alt="render_v2.1_front" 
@@ -27,48 +49,7 @@
   </div>
 </p>
 
-<p align="center">
-  <div align="center" style="display: inline-block; text-align: center;">
-    <img alt="render_v2.2_front" 
-         src="https://github.com/user-attachments/assets/36151e27-effd-4acb-afbb-309486a923e5" 
-         width="400"  
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <img alt="render_v2.2_back" 
-         src="https://github.com/user-attachments/assets/d4358265-d12b-40c0-aa71-55859b494fba" 
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <br>
-    <b>Figure 3:</b> RX Path v2.2 Board Renders
-  </div>
-</p>
-
-<p align="center">
-  <div align="center" style="display: inline-block; text-align: center;">
-    <img alt="render_v2.3_front" 
-         src="https://github.com/user-attachments/assets/f87527ba-3ca2-44b7-b50d-2293c0671d37" 
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <img alt="render_v2.3_back" 
-         src="https://github.com/user-attachments/assets/e39ccd1d-c62c-4a0e-9388-2b6c924677d0" 
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <br>
-    <b>Figure 4:</b> RX Path v2.3 Board Renders
-  </div>
-</p>
-
-
-# Design
-The second version added two more RF components, new power regulator chips, and several other small changes, resulting in a much more complex circuit than the previous version. The major changes introduced in the second version are:
-- A second low-noise amplifier to increase the overall gain of the circuit. Changed to amplifiers using 5V power to simplify power regulation 
-- A variable attenuator to modify the gain of the circuit and the required supporting logic circuitry to control the attenuator
-- A switching power regulator, replacing the old linear regulators
-- RF test points, allowing for VNA measurements of individual components on the RF path
-- Circuit protection against ESD and reverse polarity power input
-
-This version had difficulties in the board layout, requiring several revisions of the board layout before the circuit worked as expected. Each revision made slight changes to the circuit schematics and board layout in an attempt to create a working design. Each revision will be discussed in detail below, going into the design and then testing for each one.
-
-## Version 2.1
+## Design
 ### RF Components
 Low-noise amplifier was changed to [TSS-13LN+](https://www.minicircuits.com/pdfs/TSS-13LN+.pdf) for following reasons:
 - TSS-13LN+ has on/off control capabilities. The idea is to turn the amplifier off during TX mode to increase the isolation of the circuit and suppress the TX pulse further
@@ -134,7 +115,7 @@ Following the power budget analysis, the following voltage regulator devices wer
 
 
 ### RF Circuit Characteristics
-Using information from the RF components datasheets, various RF characteristics of the circuit as a whole were calculated. These characteristics are:
+Using information from the RF components' datasheets, various RF characteristics of the circuit as a whole were calculated. These characteristics are:
 - Input Return Loss and VSWR
 - Output Return Loss and VSWR
 - Insertion Loss / Gain (S21 during RX mode)
@@ -165,7 +146,8 @@ The calculations were done with the Low-Power T/R (LPTR) switch, as it is part o
 ### Board Layout
 The PCB was designed with the same principles as the v1 board. The main change is that a ground fill was added to the top layer of the board, so via stitching would work properly to reduce EMI.
 
-### Testing
+
+## Testing
 The more complex circuit led to some difficulties with soldering and assembly. Issues that arose with assembly:
 - Tantalum capacitors were soldered with incorrect polarity. These capacitors and the diodes all have markings indicating the cathode, and must be placed in the correct orientation. Because of the issue, the 500 mA fuse blew.
 - RF test points are mono-directional. They must be oriented a specific way for the RF test probe to work correctly.
@@ -182,8 +164,27 @@ The gain of the whole circuit was measured to be only 10 dB (the expected gain i
 
 Following these tests, the issue was believed to be in the circuit layout of the PCB, not the components themselves. The next step was to redesign the PCB and hopefully eliminate the issues.
 
-## Version 2.2
-### Design
+
+
+
+# Version 2.2
+## Board Render
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="render_v2.2_front" 
+         src="https://github.com/user-attachments/assets/36151e27-effd-4acb-afbb-309486a923e5" 
+         width="400"  
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="render_v2.2_back" 
+         src="https://github.com/user-attachments/assets/d4358265-d12b-40c0-aa71-55859b494fba" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    <b>Figure 3:</b> RX Path v2.2 Board Renders
+  </div>
+</p>
+
+## Design
 This revision was very similar to the previous one. The changes to the circuit were:
 - Additional RF test points were added so each RF component could be probed properly (test points are not bi-directional)
 - A TVS diode was added to the input pins to protect against ESD
@@ -191,17 +192,35 @@ This revision was very similar to the previous one. The changes to the circuit w
 
 The PCB layout was different than version 2.1, but not significantly. The only real change was the positioning of each component. The hope was that by positioning the components differently, the issue with the amplifiers would sort itself out.
 
-### Testing 
+## Testing 
 The same tests as version 2.1 were conducted, and the result was the same. The version 2.2 board also did not work as expected, and had the same issues with each amplifier not amplifying to the required level. 
 
 Next steps would need to make more deliberate changes to the circuit to fix this circuit.
 
 
-## Version 2.3
-### Design
+
+
+# Version 2.3
+## Board Renders
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="render_v2.3_front" 
+         src="https://github.com/user-attachments/assets/f87527ba-3ca2-44b7-b50d-2293c0671d37" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="render_v2.3_back" 
+         src="https://github.com/user-attachments/assets/e39ccd1d-c62c-4a0e-9388-2b6c924677d0" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    <b>Figure 4:</b> RX Path v2.3 Board Renders
+  </div>
+</p>
+
+## Design
 The goal for this revision was to make a circuit that is easily debuggable, while incorporating improvements suggested by people who were consulted. Design changes made are detailed below.
 
-#### T/R signal receiver
+### T/R signal receiver
 The previous differential signal receiver, the sn25182D chip, is at its end-of-life, and needed to be replaced. The replacement selected is the [AM26LS32A](https://www.ti.com/lit/ds/symlink/am26ls32a.pdf) quad differential receiver. The circuit diagram is shown below:
 
 <p align="center">
@@ -216,16 +235,16 @@ Design decisions:
 - Receiver set to active high
 - The !TR logic is created by swapping the TR+ and TR- inputs to the receiver - no need for an inverter circuit anymore.
 
-#### Power regulator noise
+### Power regulator noise
 An optional post-ripple filter was added to the output of the 5V switching-mode regulator. This filter will hopefully remove any noise that might have been in the 5V voltage rails. The circuitry for this was based on the datasheet of the regulator.
 
-#### Debugging improvements
+### Debugging improvements
 The following small changes were added to the circuit to make it easier to debug and modify the circuit while testing:
 - Test point pads for all attenuator control signals
 - Optional short circuit paths around each RF component. In regular operation these are left open, but they can be short-circuited by using a 0&Omega; resistor.
 - Added 0&Omega; resistors to the RF path between each RF component. These resistors can be removed to isolate components during testing. In these cases, the components can be measured using their respective RF test points.
 
-#### Board layout changes
+### Board layout changes
 - The board was made larger to allow for more space between components for easier soldering
 - The switching-mode voltage regulator is now located ~30 board widths away from the RF path traces
 - No logic signals cross the RF path traces
@@ -235,8 +254,7 @@ The following small changes were added to the circuit to make it easier to debug
 - Added extra +5V and !TR test points close to amplifiers to monitor signal noise near the chips
 
 
-### Testing
-
+## Testing
 The board was assembled by hand, and all electrical connections were tested using a multimeter. Once the board assembly was verified, the following comprehensive tests were completed.
 
 <p align="center">
@@ -245,7 +263,7 @@ The board was assembled by hand, and all electrical connections were tested usin
   Figure 10: Assembled v2.3 board
 </p>
 
-#### VNA Testing
+### VNA Testing
 The RF characteristics of the circuit were measured using a Copper Mountain TRVNA. Additionally, each RF component was measured individually using the RF test points. A screenshot of the TRVNA software is shown below in Figure 11, other testing screenshots are available here: [rxpath_project/testing/v2.3/VNA/](https://drive.google.com/drive/folders/1ZDps4qkrDMmOjEdfEmOfPHPLI3c1FCV3?usp=drive_link)
 
 <p align="center">
@@ -263,7 +281,7 @@ The results of this test showed the amplifiers working better than previous revi
 
 Overall, the VNA testing shows all RF components working as expected. The low-noise amplifiers are amplifying a little less than expected (expected to be +24 dB), but otherwise everything else seems good.
 
-#### Oscilloscope Testing - Signal Shape
+### Oscilloscope Testing - Signal Shape
 The goal of these tests is to investigate the shape of an RF signal as it passes through the circuit and ensure no distortion occurs. The oscilloscope is set up as follows:
 - Port 1: 12 MHz 100 mVpp signal generated by Oscolloscope tee’d to the input of the rx path circuit
 - Port 2: Output of the rx path circuit
@@ -293,7 +311,7 @@ An input of 100 mVpp (-15 dBm) is much higher power than we would typically see 
 **Note:** The signal shape changes quite a bit immediately after powering on the circuit. Right after powering the circuit, the circuit output appears distorted or clipped. This clipping goes away gradually over approximately 10 seconds. This distortion is caused by the RF switch, but only occurs when the switch is powered on/off. This shouldn't be an issue for regular operation, as the circuit should remain powered on at all times.
 
 
-#### Oscilloscope Testing - Switching Time
+### Oscilloscope Testing - Switching Time
 The goal of these tests is to verify that the circuit switches between RX mode (when the signal is amplified) and TX mode (when the signal is suppressed) fast enough (within 60 &mu;s). The test setup is as follows:
 - Function generator of oscilloscope creates a 12 MHz, 30 mVpp signal. Signal is tee'd to port 1 of oscilloscope and input of RX path circuit
 - Output of RX path circuit connected to port 2 of oscilloscope
@@ -318,7 +336,7 @@ To test this, the circuit was modified so the amplifiers stayed on always, and o
 <p align="center">
   <img alt="v2.3 circuit timing, without amp" src="https://github.com/user-attachments/assets/ff70b494-073a-4f67-ad87-0bf4dc11672b" />
   <br>
-  Figure 14: RX circuit switching time, without powering off amps
+  Figure 15: RX circuit switching time, without powering off amps
 </p>
 
 Results:
@@ -327,8 +345,48 @@ Results:
 
 This is much better performance. The off/on time of the low-noise amplifiers is much too slow for our operation, so they must remain powered on at all times. The fast RF switches will be the only devices used for switching between RX and TX modes.
 
+### Design modifications
+**Change 1: Adding a second switch**
 
-# Schematics
+A second switch could be added to the circuit to increase the isolation, matching up with two low-noise amplifiers. To test this, an external [ZYSWA-2-50DR+](https://www.minicircuits.com/pdfs/ZYSWA-2-50DR+.pdf?srsltid=AfmBOorrkgiPsFK4qoWMqTkrgc9xaSzA3nJKpEcSkJ4PBO5Z1TvXuP5s) switch was added to the RF path after the output of the RX path circuit board. This second switch was controlled with the same TR signal as the circuit board.
+
+Oscilloscope timing results:
+- RX to TX: 10 ns
+- TX to RX: 40 ns
+
+**Change 2: Removing the attenuator**
+
+The variable attenuator added 7 dB of through loss (much more than the datasheet suggests it should), so it was removed to see how much gain could be produced. To test this, the variable attenuator chip was removed from the PCB, and the short-circuit connection was installed, bypassing the attenuator circuitry.
+
+Testing results with a VNA:
+- Gain: 47 dB
+- Isolation (single switch): -24 dB
+- Isolation (double switches): -74 dB
+
+Removing the attenuator improved the performance of both amplifiers - the gain of both individual amplifiers increased by 2-3 dB, respectively. There may have been some noise or interference with the attenuator circuit that went away when it was removed.
+
+The isolation is much better with two switches compared to one. If two switches don’t give any further problems (switching noise, video leakage, etc), then we should use two to get the desired isolation.
+
+
+### At-site testing
+The goal of this final test is to verify that antennas_iq data received with the v2.3 RX path circuitry is at least as good as the existing circuitry. This test was conducted at the Saskatoon radar site on April 15, 2024. The test setup was as follows:
+- The RX path circuitry tested was the v2.3 board with an additional RF switch and no attenuator (2 amps and 2 switches in total)
+- New RX circuitry was tested on the receive path of transmitter #4. 
+- Power and T/R input were both provided from terminals within the transmitter
+
+Before the test, the receive path power level from the antenna was measured to be approximately -35 dBm at the peak. With the new board providing ~45 dB of amplification, the output of the circuit would be ~10 dBm to the N200s (close to the max rating for the N200 daughterboards). Future designs should amplify less than 45 dB.
+
+The results of the test are shown below in an antennas_iq plot in Figure 16. The old RX path is shown from sequences 0-1000, and the new RX path from sequences 3000-6000.
+
+<p align="center">
+  <img alt="v2.3 site test" src="https://github.com/user-attachments/assets/9e7b88ac-c955-4f43-a887-527ddd043e26" />
+  <br>
+  Figure 16: antennas_iq data before/after installing new RX circuitry
+</p>
+
+The new circuitry clearly amplifies more, and data looks similar. The board appears to be doing at least as good as before, although the slightly decreased SNR is not ideal. Result: the board is working as expected.
+
+# Final Schematics
 ![receive_path_schematic_v2 3_page-0001](https://github.com/user-attachments/assets/a185eadd-4bea-4928-bff2-a6962f2c9374)
 ![receive_path_schematic_v2 3_page-0002](https://github.com/user-attachments/assets/dc51f09b-6a8c-4202-8a81-0cb43edd0ac4)
 ![receive_path_schematic_v2 3_page-0003](https://github.com/user-attachments/assets/67d443ca-c4f9-4943-8b4b-dfa3da706d48)
