@@ -33,7 +33,6 @@ Each revision will be discussed in detail below, going into the design and testi
 
 
 # Version 2.1
-## Render
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
     <img alt="render_v2.1_front" 
@@ -48,6 +47,8 @@ Each revision will be discussed in detail below, going into the design and testi
     <b>Figure 2:</b> RX Path v2.1 Board Renders
   </div>
 </p>
+
+**Circuit Schematic:** [receive_path_schematic_v2.1.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v2.1/receive_path_schematic_v2.1.pdf)
 
 ## Design
 ### RF Components
@@ -64,7 +65,7 @@ Finally, RF test points were added to assist with circuit debugging. These "test
 <p align="center">
   <img width="300" alt="image" src="https://github.com/user-attachments/assets/c1ea9495-ab37-4085-83fa-250700d52b9f" />
   <br>
-  Figure 5: RF test point diagram
+  Figure 3: RF test point diagram
 </p>
 
 Since the test points are directional, each RF device that you probe requires one test point on each end (input and output). This wasn't known until following revisions, so for v2.1 there is only one RF test point between each RF device. v2.2 and later all include the correct orientation of test points. Documentation is available [here](https://media.digikey.com/pdf/Data%20Sheets/Hirose%20PDFs/MS-156C.pdf).
@@ -80,12 +81,12 @@ For analysis and comparison purposes, a fixed 5V switching-mode power supply was
 - Fixed 3V linear regulator (for new buffer circuit in v2)
 - Fixed 5V switching mode power supply (new to v2 board)
 
-The comparison is shown below in Figure 6:
+The comparison is shown below in Figure 4:
 
 <p align="center">
   <img alt="image" src="https://github.com/user-attachments/assets/2365afd4-5564-4c47-ae97-21e20fe2f2fa" />
   <br>
-  Figure 6: Power Budget - Efficiency
+  Figure 4: Power Budget - Efficiency
 </p>
 
 The main attributes compared are:
@@ -95,12 +96,12 @@ The main attributes compared are:
 
 For efficiency, it is clear that the switching-mode supplies are much more efficient than the linear power supplies. The calculations of power produced and power dissipated confirm that all devices can operate properly in the circuit.
 
-The next analysis done was a current production budget. Each power regulator has a certain amount of current it can supply to powered devices. Before selecting a regulator, it must be confirmed that the regulator can supply enough current to the circuit for proper operation. The current consumption budget is shown below in Figure 7.
+The next analysis done was a current production budget. Each power regulator has a certain amount of current it can supply to powered devices. Before selecting a regulator, it must be confirmed that the regulator can supply enough current to the circuit for proper operation. The current consumption budget is shown below in Figure 5.
 
 <p align="center">
   <img alt="image" src="https://github.com/user-attachments/assets/70b0739f-fe00-4866-98c7-a516214acbd6" />
   <br>
-  Figure 7: Power Budget - Current Supply
+  Figure 5: Power Budget - Current Supply
 </p>
 
 All current consumption/production values were gathered from the respective datasheets. The current supply budget shows that the current draw from devices on each voltage line is well below the maximum supplied from each regulator. The low-noise amplifiers are the largest current draw, pulling 150 mA each in peak operation, but this is well below the 500 mA supplied by the 5V fixed switching-mode voltage regulator. **Note:** In regular operation, the current draw will likely be much lower than the listed maximum values.
@@ -123,12 +124,12 @@ Using information from the RF components' datasheets, various RF characteristics
 - Noise Figure
 - Attenuation
 
-These calculations are shown below in Figure 8.
+These calculations are shown below in Figure 6.
 
 <p align="center">
   <img alt="rf_characteristics" src="https://github.com/user-attachments/assets/d71195b1-062a-45a9-af06-8f1bda3692c5" />
   <br>
-  Figure 8: RF Circuit Characteristics
+  Figure 6: RF Circuit Characteristics
 </p>
 
 The calculations were done with the Low-Power T/R (LPTR) switch, as it is part of the overall receive path. Summary:
@@ -168,7 +169,6 @@ Following these tests, the issue was believed to be in the circuit layout of the
 
 
 # Version 2.2
-## Board Render
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
     <img alt="render_v2.2_front" 
@@ -180,9 +180,11 @@ Following these tests, the issue was believed to be in the circuit layout of the
          width="400" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure 3:</b> RX Path v2.2 Board Renders
+    <b>Figure 7:</b> RX Path v2.2 Board Renders
   </div>
 </p>
+
+**Circuit Schematic:** [receive_path_schematic_v2.2.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v2.2/receive_path_schematic_v2.2.pdf)
 
 ## Design
 This revision was very similar to the previous one. The changes to the circuit were:
@@ -201,7 +203,6 @@ Next steps would need to make more deliberate changes to the circuit to fix this
 
 
 # Version 2.3
-## Board Renders
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
     <img alt="render_v2.3_front" 
@@ -213,9 +214,13 @@ Next steps would need to make more deliberate changes to the circuit to fix this
          width="400" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure 4:</b> RX Path v2.3 Board Renders
+    <b>Figure 8:</b> RX Path v2.3 Board Renders
   </div>
 </p>
+
+**Circuit Schematic:** [receive_path_schematic_v2.3.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v2.3/receive_path_schematic_v2.3.pdf)
+
+**KiCad Project:** [v2.3](https://github.com/SuperDARNCanada/pcb_front_end/tree/v2.3)
 
 ## Design
 The goal for this revision was to make a circuit that is easily debuggable, while incorporating improvements suggested by people who were consulted. Design changes made are detailed below.
