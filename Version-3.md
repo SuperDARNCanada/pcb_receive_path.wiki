@@ -16,7 +16,14 @@
   Figure 1: RX Path v3 Flowchart
 </p>
 
-textttttt
+The major changes in this revision were:
+- T/R signal control of amplifiers was removed - amplifiers will stay on 100% of the time
+- A second RF switch was added for increased circuit suppression during TX mode
+- Replaced variable attenuator with fixed attenuator, removed control circuitry for variable attenuator
+- Added additional RF limiter at output of circuit for protection of subsequent devices (USRPs)
+- Designed the board to fit within an enclosure ([AN-2813-AB](https://www.digikey.ca/en/products/detail/bud-industries/AN-2813-AB/5775319))
+
+Testing was generally successful, and the board worked as expected. The gain of the whole circuit was +39 dB, and the suppressionwas more than 100 dB. The main issue that arose from testing was the circuit's switching ability under high input power. The issue was resolved by moving one of the two RF switches to the front of the circuit. 
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -38,6 +45,15 @@ textttttt
 **KiCad Project:** [v3.0](https://github.com/SuperDARNCanada/pcb_front_end/tree/v3.0)
 
 # Design
+## Component changes
+The main circuit schematic changes are as follows:
+- The low-noise amplifiers are no longer turned on/off with the enable pin of the amplifier - they will stay powered on 100% of the time. The !TR signal generation circuitry was thus removed. The amplifier component was kept the same ([TSS-13LN+](https://www.minicircuits.com/pdfs/TSS-13LN+.pdf)) as extras were on hand.
+- A second, identical RF switch was added to the RF path right after the first switch
+- The variable attenuator and related control circuitry was removed. In its place, a fixed, passive attenuator was added. The attenuator chosen was a 5 dB passive attenuator [QAT-5+](https://www.minicircuits.com/pdfs/QAT-5+.pdf)
+- A second RF limiter was added to the output of the circuit. The goal was to keep the circuit output < 10 dBm at all times, to protect the N200s connected to it. The selected limiter was [RLM-33-2W+](https://www.minicircuits.com/pdfs/RLM-33-2W+.pdf)
+
+## Circuit Protection Analysis
+
 
 # Testing
 
