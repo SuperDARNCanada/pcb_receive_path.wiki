@@ -1,5 +1,12 @@
 # Version 3
 
+- [Overview](#overview)
+- [Design](#design)
+- [Testing](#testing)
+- [Final Schematics](#final-schematics)
+
+# Overview
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/8370ebb1-42a7-44a8-a9e3-777aac949e6c">
@@ -9,7 +16,7 @@
   Figure 1: RX Path v3 Flowchart
 </p>
 
-## Renders
+textttttt
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -26,7 +33,15 @@
   </div>
 </p>
 
-## Schematic
+**Circuit Schematic:** [receive_path_schematic_v3.0.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v3.0/receive_path_schematic_v3.0.pdf)
+
+**KiCad Project:** [v3.0](https://github.com/SuperDARNCanada/pcb_front_end/tree/v3.0)
+
+# Design
+
+# Testing
+
+# Final Schematics
 
 ![receive_path_schematic_v3 0_page-0001](https://github.com/user-attachments/assets/d2094c40-ad3a-4826-b757-e7bb621b8d15)
 ![receive_path_schematic_v3 0_page-0002](https://github.com/user-attachments/assets/8aadfacb-7142-4f1d-8d75-e9def1504788)
