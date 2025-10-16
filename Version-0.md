@@ -9,6 +9,8 @@
   Figure 1: Interferometer Pre-amp Plate Block Diagram
 </p>
 
+## Design
+
 In an attempt to fix the problem of failing interferometer pre-amps, Adam Lozinsky designed a new interferometer pre-amp plate in 2022. This plate used macro SMA-connector RF Mini-Circuits components. The components used were:
 - SLP-21-4+ Low-pass Filter: Existing low-pass filter used in all receive paths.
 - VLM-52-S+ Limiter: This component allows signals below a certain threshold, while limiting all higher power signals to a specified power level. This component should protect the switch and pre-amp.
@@ -27,6 +29,21 @@ This pre-amp plate replaced the existing interferometer pre-amp plate, keeping t
 </p>
 
 A modified version of the pre-amp plate (missing the limiter) was installed at Rankin Inlet and Inuvik during site trips in 2023 using spare parts at the site.
+
+## Testing
+Using a VNA and oscilloscope, various characteristics of the pre-amp plate receive path were measured for comparison with new designs. 
+
+RF characteristics:
+- Gain (S21 during RX mode): 30 dB
+- Isolation (S21 during TX mode): -50 dB
+
+Signal shape:
+- Very little noise introduced by the amplifier
+- Up to 120 mVpp input there is no clipping/distortion. At 120 mVpp the signal distorts, and no more amplification occurs.
+
+Switching time:
+- RX to TX mode: 10 ns
+- TX to RX mode: 10 ns
 
 
  
