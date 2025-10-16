@@ -1,5 +1,13 @@
 # Version 2
 
+- [Overview](#overview)
+- [Version 2.1](#version-21)
+- [Version 2.2](#version-22)
+- [Version 2.3](#version-23)
+- [Final Schematics](#final-schematics)
+
+
+# Overview
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c6f472f2-30f1-438d-9bab-a23f0d37a403">
@@ -9,10 +17,6 @@
   Figure 1: RX Path v2 Flowchart
 </p>
 
-
-
-
-# Overview
 The second version added two more RF components, new power regulator chips, and several other small changes, resulting in a much more complex circuit than the previous version. The major changes introduced in the second version are:
 - A second low-noise amplifier to increase the overall gain of the circuit. Changed to amplifiers using 5V power to simplify power regulation 
 - A variable attenuator to modify the gain of the circuit and the required supporting logic circuitry to control the attenuator
@@ -49,6 +53,8 @@ Each revision will be discussed in detail below, going into the design and testi
 </p>
 
 **Circuit Schematic:** [receive_path_schematic_v2.1.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v2.1/receive_path_schematic_v2.1.pdf)
+
+**KiCad Project:** [v2.1](https://github.com/SuperDARNCanada/pcb_front_end/tree/v2.1)
 
 ## Design
 ### RF Components
@@ -184,7 +190,11 @@ Following these tests, the issue was believed to be in the circuit layout of the
   </div>
 </p>
 
+
 **Circuit Schematic:** [receive_path_schematic_v2.2.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v2.2/receive_path_schematic_v2.2.pdf)
+
+**KiCad Project:** [v2.2](https://github.com/SuperDARNCanada/pcb_front_end/tree/v2.2)
+
 
 ## Design
 This revision was very similar to the previous one. The changes to the circuit were:
