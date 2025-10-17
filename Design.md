@@ -7,7 +7,16 @@ List all components with each:
 - Explanation of the circuit diagram
 - List alternative parts
 
-### Limiter
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/ee0bfcd7-c6c5-4265-9041-123a5bb4aaa8">
+    <img alt="Version 4.2 flow chart" src="https://github.com/user-attachments/assets/2ee7dd1c-f054-40e4-9f2c-8b5bec5de569">
+  </picture>
+  <br>
+  Figure 1: RX Path v4.2 Flowchart
+</p>
+
+## Limiter
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -40,7 +49,14 @@ List all components with each:
   </div>
 </p>
 
-### Low-pass Filter
+Limiter selected: [SMP1330-005LF](https://d1ehax0mqsd4rz.cloudfront.net/-/media/SkyWorks/Documents/Products/101-200/SMP1330_Series_200050N.pdf?rev=8e98cebb3ceb48c6a8b76b74d3bd10d8)
+
+Factors:
+- Limits high gain to specified value
+- Rated for XX W
+- Limits to specific value at output too
+
+## Low-pass Filter
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -56,6 +72,13 @@ List all components with each:
     <b>Figure ??:</b> Low-pass Filter
   </div>
 </p>
+
+Filter selected: [SCLF-21.4+](https://www.minicircuits.com/pdfs/SCLF-21.4.pdf?srsltid=AfmBOopg9ClkmeL1oJxLpBgezPm_ccuk5jCkTKdoLqGZx4vSQKL7rIga)
+
+Factors:
+- DC to 22 MHz filter
+- Rated for 0.5 W
+- Insertion loss low
 
 ## Switch
 
@@ -74,6 +97,15 @@ List all components with each:
   </div>
 </p>
 
+Switch selected: [M3SWA2-63DRC+](https://www.minicircuits.com/pdfs/M3SWA2-63DRC+.pdf?srsltid=AfmBOopY6vUyxABwRZOOKUYdBZMusbOrxfh-CNZB0dGn9w1U5-nPOyAa)
+
+Factors:
+- Only need positive logic to operate
+- Fast rise/fall time
+- High isolation - 80 dB
+- Absorptive
+- SPDT because they are common
+
 ## LNA
 
 <p align="center">
@@ -90,6 +122,15 @@ List all components with each:
     <b>Figure ??:</b> Low-noise Amplifier
   </div>
 </p>
+
+LNA selected: [LHA-13LN+](https://www.minicircuits.com/pdfs/LHA-13LN+.pdf)
+
+Factors:
+- 1 MHz to 1 GHz
+- High gain, 24 dB at 12 MHz
+- 5 V supply voltage
+- Low noise figure
+- High linearity (P1dB 22 dBm)
 
 ## Attenuator
 
@@ -108,6 +149,15 @@ List all components with each:
   </div>
 </p>
 
+Attenuator selected: [GAT-8+](https://www.minicircuits.com/pdfs/GAT-8+.pdf)
+
+Factors:
+- Rated for 0.5W, cheaper than higher power attenuators
+- Passive, simple
+- DC to 8 GHz
+- Low VSWR
+- Can be swapped with any other value with same footprint (all GAT model attenuators)
+
 ## Amp 2
 
 <p align="center">
@@ -124,6 +174,13 @@ List all components with each:
     <b>Figure ??:</b> Gain-block Amplifier
   </div>
 </p>
+
+Amp selected: [GALI-4+](https://www.minicircuits.com/pdfs/GALI-4+.pdf?srsltid=AfmBOorIo7eN_SC1w_N88ujSzEd7TjmJq46tPdpDWkGEI1gsAiUEYLUz)
+
+Factors:
+- Cheaper than LNA
+- Noise factor not important for second amp
+- 14 dB gain at 12 MHz
 
 ## RF probes
 
@@ -142,7 +199,7 @@ List all components with each:
   </div>
 </p>
 
-# Power Regulation
+# Other Integrated Circuits
 ## 5 V regulator
 
 <p align="center">
@@ -177,7 +234,7 @@ List all components with each:
   </div>
 </p>
 
-# TR Input
+## TR Input
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -194,9 +251,10 @@ List all components with each:
   </div>
 </p>
 
+Mention TR select pins also
 
-
-# Circuit Protection
+# Other Circuit Design
+## Circuit Protection
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -213,6 +271,19 @@ List all components with each:
   </div>
 </p>
 
+## LEDs
 
+## Capacitors
+- DC blocking caps on the RF path
+- Bypass caps on the voltage lines
 
-# Misc
+## Debugging Stuff
+- Test points
+- Short-circuit resistor pads, zero-ohm resistors
+- TR select jumper
+
+# Connectors
+- SMA conns
+- Differential signal Molex connector
+- Power input
+- 
