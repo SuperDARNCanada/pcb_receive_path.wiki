@@ -1,5 +1,13 @@
 # Version 4
 
+- [Overview](#overview)
+- [Version 4.0](#version-40)
+- [Version 4.1](#version-41)
+- [Version 4.2](#version-42)
+- [Final Schematics](#final-schematics)
+
+
+# Overview
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/427f2b1d-0441-44d9-b42d-815ee6c4e45d">
@@ -9,9 +17,11 @@
   Figure 1: RX Path v4 Flowchart
 </p>
 
+The major changes in this revision were:
+- ...
 
-## Renders
-### 3D Render v4.0
+
+# Version 4.0
 
 <p align="center">
   <picture>
@@ -21,7 +31,6 @@
   Figure 2: RX Path v4.0 3D Render
 </p>
 
-### Render v4.0
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -38,7 +47,20 @@
   </div>
 </p>
 
-### Render v4.1
+
+**Circuit Schematic:** [receive_path_schematic_v4.0.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.0/receive_path_schematic_v4.0.pdf)
+
+**KiCad Project:** [v4.0](https://github.com/SuperDARNCanada/pcb_front_end/tree/v4.0)
+
+## Design
+
+
+## Testing
+
+
+
+
+# Version 4.1
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -55,7 +77,11 @@
   </div>
 </p>
 
-### Render v4.2
+**Circuit Schematic:** [receive_path_schematic_v4.1.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.1/receive_path_schematic_v4.1.pdf)
+
+**KiCad Project:** [v4.1](https://github.com/SuperDARNCanada/pcb_front_end/tree/v4.1)
+
+# Version 4.2
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -72,9 +98,11 @@
   </div>
 </p>
 
+**Circuit Schematic:** [receive_path_schematic_v4.2.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.2/receive_path_schematic.pdf)
 
+**KiCad Project:** [v4.0](https://github.com/SuperDARNCanada/pcb_front_end/tree/v4.2)
 
-## Schematic
+## Final Schematics
 
 ![receive_path_schematic_page-0001](https://github.com/user-attachments/assets/b89f9ddd-950c-4b6d-8fa0-a19a49783ebf)
 ![receive_path_schematic_page-0002](https://github.com/user-attachments/assets/98c00016-8000-4d5e-82af-bba33d744fa6)
