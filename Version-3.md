@@ -198,7 +198,39 @@ These plots show that the v3.0 board does **not** work correctly for the interfe
 **Note:** The left plot above is from an interferometer receive path where the pre-amp was not working, hence the very low power levels.
 
 ## Investigating interferometer switching issue
+The v3.0 circuit has a very slow turn-on time (TX to RX) when connected to the interferometer, but not when connected to the main array. The differences between the interferometer and the main array receive paths:
+- How the TR signal is input (SMA cable vs differential)
+- The main array has switches ahead of the RX circuit, the interferometer doesn't. As a result, the maximum input power to the interferometer was +8 dBm, while for the main array it was -29 dBm.
 
+The goal is to replicate this issue in the lab so it is visible on the oscilloscope. Once this is done, a solution can be developed. 
+
+To replicate realistic high-power input levels, the output of the TX signal directly from the N200 was used. This signal was chosen for two reasons:
+- It was measured to be +3 dBm, which is close to the measured +4 dBm and +8 dBm for the interferometer array at the Saskatoon site. 
+- The signal is +3 dBm only during the TX mode, so it accurately simulates a TX pulse seen from the interferometer array (at least power-wise)
+
+Using this signal as the input to the RX path circuit, and replicating the circuit setup used for previous timing tests, we got the result in Figure 8. Yellow is the circuit output, blue is the TR signal.
+
+<p align="center">
+  <img alt="v3 high power test" src="https://github.com/user-attachments/assets/3bf5bcc7-c303-47f9-9978-be32634f14ef" />
+  <br>
+  Figure 8: High input power switching test 
+</p>
+
+This is the same behaviour that was shown during the site test. To determine what caused the issue, the following modifications to the circuit were made. These modifications were done using two RF test point probes to add extra RF components in series along the RF path. After each modification, the output was measured using the same setup as above to see if the slow off-on switching issue was fixed.
+- Modification 1: Removing the second amplifier. In this system, the overall circuit amplification goes from 39 dB to 16 dB.
+   - This change fixed the issue - switching speed was identical to the low-input power test case
+- Modification 2: Add a 12 dB attenuator between the first and second low-noise amplifier to reduce power into the second amp.
+   - This change reduced the problem, but it was still present. The RX mode waveform looked worse after switching from TX to RX.
+- Modification 3: Add a switch to the front of the RX path circuit, emulating what the low-power TR switch does for the main array receive paths. The switch added was ZYSWA-2-50DR.
+   - This change fixed the issue, even with the circuit providing the original 39 dB of gain. See Figure 9 below showing the switching time for this modified circuit.
+
+<p align="center">
+  <img alt="v3 high power test fixed" src="https://github.com/user-attachments/assets/99f56115-45d2-4dbd-ad0a-bba3fc950499" />
+  <br>
+  Figure 8: High input power switching test after modification
+</p>
+
+**Conclusion:** The problem was caused by the second amplifier operating with too high of an input power. It seems that the second amplifier turned itself off to protect itself, thus the slow turn-on time. To fix this issue, the RF switches can be re-ordered so one of them is ahead of the amplifiers. This way, during TX mode, the input signal to the amplifiers will always be at a low enough level.
 
 # Final Schematics
 
