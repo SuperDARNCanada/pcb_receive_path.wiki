@@ -47,6 +47,14 @@ The major changes in this revision were:
   </div>
 </p>
 
+<p align="center">
+  <picture>
+    <img width="600" alt="v4.0 enclosure face" src="https://github.com/user-attachments/assets/d64d77cb-d149-4e44-b09f-76d7bf671ae7">
+  </picture>
+  <br>
+  Figure 4: RX Path v4.0 Enclosure Front Panel
+</p>
+
 
 **Circuit Schematic:** [receive_path_schematic_v4.0.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.0/receive_path_schematic_v4.0.pdf)
 
@@ -97,6 +105,22 @@ The major changes in this revision were:
     <b>Figure 5:</b> RX Path v4.2 Board Renders
   </div>
 </p>
+
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="render_v4.2 enclosure diff" 
+         src="https://github.com/user-attachments/assets/c4b728a0-f425-45f1-9dfa-b9d2ade4e21a" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="render_v4.2 enclosure SMA" 
+         src="https://github.com/user-attachments/assets/2f339667-0909-4914-8af8-04ad6f50df24" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    <b>Figure 5:</b> RX Path v4.2 Enclosure Front Panel
+  </div>
+</p>
+
 
 **Circuit Schematic:** [receive_path_schematic_v4.2.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.2/receive_path_schematic.pdf)
 
