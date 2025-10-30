@@ -17,8 +17,15 @@
   Figure 1: RX Path v4 Flowchart
 </p>
 
-The major changes in this revision were:
-- ...
+The fourth revision of the RX path circuitry is mostly a refinement of the previous revision. The overall RF path remained very similar, with slight changes in components and ordering. The enclosure selected for this design resulted in a smaller and easier to use board than revision 3. The major changes introduced in this fourth revision are:
+- RF component ordering was modified so the first RF switch is ahead of the amplifiers. This is to ensure the signal amplified is always low enough that the amplifiers operate safely.
+- Several components were swapped out for equivalent components that were more affordable and more suited for this application. The limiters were changed to pin diodes, the attenuator was changed to a lower-power model, and the second amplifier was changed to a cheaper gain-block amplifier (instead of a low-noise amplifier).
+- LED indicators of power levels and TR logic state were added
+- Designed to fit within a smaller extruded enclosure, with all I/O connections interfaced through the edge of the board
+
+Testing of the circuit was generally successful and the circuit worked as expected. The only issue that arose was regarding the input limiter - the selected limiter didn't clamp the input power to a low enough level to protect the circuit. Changing the input limiter to the same as the output limiter solved this issue.
+
+Following successful testing, v4.2 boards were installed at the Saskatoon radar site for all receive paths.
 
 
 # Version 4.0
