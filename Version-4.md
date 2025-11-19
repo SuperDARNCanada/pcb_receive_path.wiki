@@ -69,6 +69,41 @@ Following successful testing, v4.2 boards were installed at the Saskatoon radar 
 
 ## Design
 
+### Noise Figure Analysis
+Noise figure (NF) is the measure of how much a device degrades the signal-to-noise ratio (SNR). Low-noise amplifiers typically have a NF value close to 1.0 dB, while other amplifiers may have NF values greater than 4.0 dB. To determine how important the NF value of each amplifier is to the overall NF of the circuit, the following equation was used ([Friis' formula](https://en.wikipedia.org/wiki/Friis_formulas_for_noise)):
+
+```math
+F = F_1 + \frac{F_2 - 1}{G_1}
+```
+
+where $F_1$ and $F_2$ are the NF values for the first and second amplifiers, respectively, and $G_1$ is the gain of the first amplifier (linear, not dB). The following amplifiers were used for test calculations:
+
+- [LHA-13LN+](https://www.minicircuits.com/pdfs/LHA-13LN+.pdf) (LNA): 24 db (x251.19) gain, 1.1 dB NF
+- [GALI-4+](https://www.minicircuits.com/pdfs/GALI-4+.pdf) (non-LNA): 15 dB (x31.62) gain, 4.0 dB NF
+
+Three different amplifier configurations were tested:
+
+- Case 1: Both amplifiers LNAs:
+   - Overall NF: 1.10 dB
+- Case 2: LNA first, non-LNA second:
+   - Overall NF: 1.11 dB
+- Case 3: non-LNA first, LNA second:
+   - Overall NF: 4.00 dB
+
+The first amplifier has the greatest impact on the overall noise factor of the circuit. Since a high-quality low-noise amplifier is pricier than a regular amplifier, we can save a bit of money by using only one low-noise amplifier per circuit. 
+
+**Design change:** the second amplifier was changed from the LHA-13LN+ low-noise amplifier to the GALI-4+ gain block amplifier. This reduced the overall gain from the pair of amplifiers from 48 dB to 39 dB. With a fixed attenuator, the gain can be reduced to ~30 dB - same as the previous system. The price reduction is also significant - from ~$20 CAD down to ~$4 CAD.
+
+
+### Economical component changes
+Some cheaper alternative components were found for the limiters and attenuator. These alternatives perform just as well for our application, the price difference is just due to either lower power specifications or different manufacturers.
+
+**Input limiter**: The [RLM-521+](https://www.minicircuits.com/pdfs/RLM-521-2WL+.pdf) limiter from Mini-Circuits was replaced with the [CLA4610-085LF](https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/1901-2000/CLA4610_085LF_203116D.pdf) PIN diode limiter. The limiter was selected to limit the circuit's input power to similar levels as the original limiter. The cost decreased from ~$40 CAD down to ~$3 CAD.
+
+**Output limiter:** The [RLM-33+](https://www.minicircuits.com/pdfs/RLM-33+.pdf) limiter from Mini-Circuits was replaced with the [SMP1330-005LF](https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/101-200/SMP1330_Series_200050N.pdf) PIN diode limiter. The limiter was selected to ensure output power from the circuit was within the specifications for the N200s. The cost decreased from ~$25 CAD down to ~$1 CAD.
+
+**Attenuator:** The [QAT-8+](https://www.minicircuits.com/pdfs/QAT-8+.pdf) attenuator was replaced with the [GAT-8+](https://www.minicircuits.com/pdfs/GAT-8+.pdf). The main difference between the two devices is power rating - QAT-8+ was rated for 1.4 W, while the max power the attenuator would see within the circuit is only 250 mW. The GAT-8+ attenuator is rated for 500 mW, instead. The cost decreased from ~$20 CAD down to ~$6 CAD.
+
 
 ## Testing
 
