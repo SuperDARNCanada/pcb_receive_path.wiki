@@ -23,7 +23,7 @@ The major changes in this revision were:
 - Added additional RF limiter at output of circuit for protection of subsequent devices (USRPs)
 - Designed the board to fit within an enclosure ([AN-2813-AB](https://www.digikey.ca/en/products/detail/bud-industries/AN-2813-AB/5775319))
 
-Testing was generally successful, and the board worked as expected. The gain of the whole circuit was +39 dB, and the suppressionwas more than 100 dB. The main issue that arose from testing was the circuit's switching ability under high input power. The issue was resolved by moving one of the two RF switches to the front of the circuit. 
+Testing was generally successful, and the board worked as expected. The gain of the whole circuit is +39 dB, and the suppression is more than 100 dB. The main issue that arose from testing was the circuit's switching ability under high input power. The issue was resolved by moving one of the two RF switches to the front of the circuit. 
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
