@@ -54,6 +54,7 @@ Following successful testing, v4.2 boards were installed at the Saskatoon radar 
   </div>
 </p>
 
+
 <p align="center">
   <picture>
     <img width="600" alt="v4.0 enclosure face" src="https://github.com/user-attachments/assets/d64d77cb-d149-4e44-b09f-76d7bf671ae7">
@@ -69,7 +70,7 @@ Following successful testing, v4.2 boards were installed at the Saskatoon radar 
 
 ## Design
 
-### Noise Figure Analysis
+### Noise figure analysis
 Noise figure (NF) is the measure of how much a device degrades the signal-to-noise ratio (SNR). Low-noise amplifiers typically have a NF value close to 1.0 dB, while other amplifiers may have NF values greater than 4.0 dB. To determine how important the NF value of each amplifier is to the overall NF of the circuit, the following equation was used ([Friis' formula](https://en.wikipedia.org/wiki/Friis_formulas_for_noise)):
 
 ```math
@@ -103,6 +104,38 @@ Some cheaper alternative components were found for the limiters and attenuator. 
 **Output limiter:** The [RLM-33+](https://www.minicircuits.com/pdfs/RLM-33+.pdf) limiter from Mini-Circuits was replaced with the [SMP1330-005LF](https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/101-200/SMP1330_Series_200050N.pdf) PIN diode limiter. The limiter was selected to ensure output power from the circuit was within the specifications for the N200s. The cost decreased from ~$25 CAD down to ~$1 CAD.
 
 **Attenuator:** The [QAT-8+](https://www.minicircuits.com/pdfs/QAT-8+.pdf) attenuator was replaced with the [GAT-8+](https://www.minicircuits.com/pdfs/GAT-8+.pdf). The main difference between the two devices is power rating - QAT-8+ was rated for 1.4 W, while the max power the attenuator would see within the circuit is only 250 mW. The GAT-8+ attenuator is rated for 500 mW, instead. The cost decreased from ~$20 CAD down to ~$6 CAD.
+
+
+### Switching noise investigation
+Since an RF switch will be placed ahead of the amplifiers in the v4.0, a proper investigation to determine how video leakage (i.e. switching noise) from the RF switch will impact the circuit. Video leakage is a listed on the datasheet for RF switches - for the M3SWA-2-50DR switch used in v4.0 the video leakage is specified as 42.5 mVpp (-23.4 dBm in a 50&Omega; system).
+
+**Test Setup:** To test a switch at the front of the RX path circuit, the ZYSWA-2-50DR SMA-packaged switch was used with the v3.0 circuit - same setup as the last test of the v3.0 board. In this test, we are measuring the video leakage of the ZYSWA switch instead of the M3SWA switch. The video leakage of the ZYSWA switch is specified as 30 mVpp, while the leakage measured with the oscilloscope is shown below in Figure 5. The switch was controlled using the TR signal from an N200 during normalsound operation.
+
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="leakage_sw_on" 
+         src="https://github.com/user-attachments/assets/5d49748f-ddb5-4f40-9b58-28ecf5a5068a"
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="leakage_sw_off" 
+         src="https://github.com/user-attachments/assets/3c324a05-632e-43a9-8865-b7cf5975d18d"
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    <b>Figure 5:</b> Video leakage measurements
+  </div>
+</p>
+
+
+The left image shows the leakage when the switch goes from off (no signal suppresion) to on (full signal suppresion), while the right image shows the switch going from on to off. The characteristics for both cases are as follows:
+
+- Switch On side: 
+   - Video leakage has amplitude of 11.2 mVpp. After both amplifiers the leakage is amplified to 1.80 Vpp (or +9 dBm in 50&Omega; system).
+   - All video leakage and transients fade away within 300 ns. Largest spike fades within 100 ns.
+- Switch Off side:
+   - Video leakage amplitude varies between 10 mVpp and 50 mVpp, and fades away after 15 &mu;s.
+   - After both amplifiers the leakage is amplified to 6.0 Vpp (or +20 dBm in 50&Omega; system). Peak leakage fades within 2.5 &mu;s.
+
 
 
 ## Testing
