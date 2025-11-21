@@ -39,20 +39,20 @@ Following successful testing, v4.2 boards were installed at the Saskatoon radar 
 </p>
 
 
-<p align="center">
-  <div align="center" style="display: inline-block; text-align: center;">
-    <img alt="render_v4.0_front" 
-         src="https://github.com/user-attachments/assets/34ba4af0-1523-495c-b219-cc419e103b57" 
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <img alt="render_v4.0_back" 
-         src="https://github.com/user-attachments/assets/30c2bd34-1b1d-4638-ba13-cdf891e915f7" 
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <br>
-    <b>Figure 3:</b> RX Path v4.0 Board Renders
-  </div>
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="render_v4.0_front" 
+       src="https://github.com/user-attachments/assets/34ba4af0-1523-495c-b219-cc419e103b57" 
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="render_v4.0_back" 
+       src="https://github.com/user-attachments/assets/30c2bd34-1b1d-4638-ba13-cdf891e915f7" 
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 3: RX Path v4.0 Board Renders
 </p>
+
 
 
 <p align="center">
@@ -111,23 +111,22 @@ Since an RF switch will be placed ahead of the amplifiers in the v4.0, a proper 
 
 **Test Setup:** To test a switch at the front of the RX path circuit, the ZYSWA-2-50DR SMA-packaged switch was used with the v3.0 circuit - same setup as the last test of the v3.0 board. In this test, we are measuring the video leakage of the ZYSWA switch instead of the M3SWA switch. The video leakage of the ZYSWA switch is specified as 30 mVpp, while the leakage measured with the oscilloscope is shown below in Figure 5. The switch was controlled using the TR signal from an N200 during normalsound operation.
 
-<p align="center">
-  <div align="center" style="display: inline-block; text-align: center;">
-    <img alt="leakage_sw_on" 
-         src="https://github.com/user-attachments/assets/5d49748f-ddb5-4f40-9b58-28ecf5a5068a"
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <img alt="leakage_sw_off" 
-         src="https://github.com/user-attachments/assets/3c324a05-632e-43a9-8865-b7cf5975d18d"
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <br>
-    <b>Figure 5:</b> Video leakage measurements
-  </div>
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="leakage_sw_on" 
+       src="https://github.com/user-attachments/assets/5d49748f-ddb5-4f40-9b58-28ecf5a5068a"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="leakage_sw_off" 
+       src="https://github.com/user-attachments/assets/3c324a05-632e-43a9-8865-b7cf5975d18d"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 5: Video leakage measurements
 </p>
 
 
-The left image shows the leakage when the switch goes from off (no signal suppresion) to on (full signal suppresion), while the right image shows the switch going from on to off. The characteristics for both cases are as follows:
+The left image shows the leakage when the switch goes from on (no signal suppresion) to off (full signal suppresion), while the right image shows the switch going from off to on. The characteristics for both cases are as follows:
 
 - Switch On side: 
    - Video leakage has amplitude of 11.2 mVpp. After both amplifiers the leakage is amplified to 1.80 Vpp (or +9 dBm in 50&Omega; system).
@@ -136,12 +135,68 @@ The left image shows the leakage when the switch goes from off (no signal suppre
    - Video leakage amplitude varies between 10 mVpp and 50 mVpp, and fades away after 15 &mu;s.
    - After both amplifiers the leakage is amplified to 6.0 Vpp (or +20 dBm in 50&Omega; system). Peak leakage fades within 2.5 &mu;s.
 
+The switch-off leakage occurs within the transmit window, so won't affect the received data. The switch-on leakage would affect the data, but the spikes fade very quickly so its impact should be small. To see how the video leakage would appear at the output of the circuit, the signal was measured with a test RF signal input of 10 mVpp (-36 dBm) at 12 MHz, shown below in Figure 6.
+
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="leakage_sw_on_rf" 
+       src="https://github.com/user-attachments/assets/e54243f7-e142-45e0-b043-ee12ade3ce27"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="leakage_sw_off_rf" 
+       src="https://github.com/user-attachments/assets/18ca6da0-d693-4d44-9cca-254c7096a377"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 6: Video leakage observations at the circuit output within typical RF waveform
+</p>
+
+The left image shows leakage within a received RF signal on the switch-on side, while the right image shows the switch-off side. As expected, the video leakage is only visible on the switch-on side (evident by the single spike), while for the switch-off side the leakage is suppressed by the second RF switch. Thus, video leakage only affects the first 100 ns of the received signal when the RX path switches from TX to RX mode.
+
+**Conclusion:** Video leakage has minimal effects on the received data. The bigger concern would be potential damage to RF components after the video leakage is amplified by the two stages of amplification. From the measurements, this leakage is amplified to a max of +20 dBm right before the final RF switch. Since the RF switches are rated for +30 dBm input, no damage should occur. Thus, the RF switch video leakage is not a concern for this design.
+
+
+### Other circuit changes
+**LED Indicators:** The following LED indicators were added to the circuit.
+
+- Two LED indicators for the +/- 5V power rails were added to be visible outside the enclosure. The following board-mounted LEDs were chosen, which mount a typical PIN-diode LED at a right-angle: [WP934EB/2SURDK](https://www.digikey.ca/en/products/detail/kingbright/WP934EB-2SURDK/16602195)
+- Two surface-mount LEDs indicators showing the TR signal state. These LEDs will only be visible when the enclosure is open, and will be used for testing/debugging. The colours are blue for TX mode, and green for RX mode.
+
+The resistors to modify the LED brightness would be determined during testing.
+
+**Jumpers:** The following 2.54 mm pin jumpers were added to modify the TR signal input. The jumpers are 3 vertical pins where the centre pin is shorted to one of the outer pins to select the state.
+
+- One jumper selects what source the TR comes from - either SMA or differential input. This allows components for both options to be populated on the board. In regular operation a jumper must be installed to select one of the two inputs.
+- The other jumper allows TR to be manually fixed high or low (TX or RX mode). This jumper is only for debugging, and should be left unconnected during regular operation.
+
+A pull-up resistor was added to the TR signal as well, so the circuit is pulled into RX mode by default.
+
+
+### Enclosure
+For v4.0, a different enclosure was selected: [**1455L801BK**](https://www.digikey.ca/en/products/detail/hammond-manufacturing/1455L801BK/9655828). 
+
+<p align="center">
+  <picture>
+    <img width="400" alt="v4.0 enclosure" src="https://github.com/user-attachments/assets/be2b11b9-f877-4f09-9890-4d3db5c56fb5">
+  </picture>
+  <br>
+  Figure 7: RX path v4.0 enclosure
+</p>
+
+This enclosure has several advantages over the box + lid enclosure chosen for v3.0:
+- The extruded enclosure design allows the PCB to slide into the enclosure and fit snugly, allowing for a smaller enclosure
+- This design also allows for easy input/output interfacing with the edge of the PCB
+- The enclosure also has a removable top panel, allowing the circuit to be seen while it is mounted within the enclosure.
+
+To interface the I/O of the circuit with the enclosure, the following changes were made:
+- SMA connections: extra long through-hole right-angle SMA connector
+- Differential TR signal: 2-element Molex Nano fit connector. This ensures polarity isn't flipped accidentally, and clips into place.
+- Power input: Barrel jack with a locking mechanism. Barrel jack ensures power input isn't shorted, and locking plug ensures connector doesn't fall out.
+
+A custom front enclosure face was created as a PCB (see Figure 4).
 
 
 ## Testing
-
-
-
 
 # Version 4.1
 
