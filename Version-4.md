@@ -213,6 +213,109 @@ A custom front enclosure face was created as a PCB (see Figure 4).
   Figure 8: Assembled v4.0 board
 </p>
 
+The v4.0 PCB was ordered from OSH Park. Additionally, a stencil of the PCB was purchased from OSH Stencil for reflow soldering assembly in the lab. The enclosure front panel PCB was purchased from Elecrow.
+
+The v4.0 board was assembled in the lab using the stencil and reflow oven. Some notes from assembly:
+- The barrel power jack is not rated for reflow soldering (the casing melted). The SCLF low-pass filter also showed discolouring from the oven. All other through-hole and surface-mount components worked well within the reflow oven.
+- LED circuitry was backwards - all LEDs needed to switch polarity from what was indicated on the PCB
+- Silkscreen writing was too close to holes on the enclosure front panel
+- LED resistance values were tested with various values. The brightness of each LED was observed for different resistances, and the final values were selected as they were used elsewhere in the circuit:
+   - R11 (Red), R12 (Red), R13 (Blue): 1.5 k&Omega;
+   - R14 (Green): 10 k&Omega;
+
+
+### VNA Testing
+Using a Copper Mountain TRVNA, the following RF characteristics were measured for the v4.0 circuit:
+- Whole circuit gain: +30 dB
+- Whole circuit isolation (switch turned off): -105 dB (measured with +3 dBm input from TRVNA)
+- Individual component gain/isolation:
+   - Switch 1: -90 dB
+   - Amp 1: +24 dB
+   - Attenuator: -8 dB
+   - Amp 2: +15 dB
+   - Switch 2: -80 dB
+
+
+### Signal Shape Analysis
+Using an oscilloscope with a variable RF input signal to the v4.0 circuit, the sinusoid signal within the circuit was measured for different input powers. This test determines under what input conditions the circuit behaves properly for. At each point in the RF path, the RF signal was observed for variable input power levels (ranging from -35 dBm to -14 dBm) to see at what input power level distortion occurs. The results are below (measured up to a max input power of -14 dBm):
+
+| After RF Component | Signal Distortion?                  |
+|--------------------|-------------------------------------|
+| Input Limiter      | No                                  |
+| Low-pass Filter    | No                                  |
+| Switch 1           | No                                  |
+| Amplifier 1        | No                                  |
+| Attenuator (8 dB)  | No                                  |
+| Amplifier 2        | Yes - at 120 mVpp (-14.4 dBm) input |
+| Switch 2           | Yes - at 55 mVpp (-21.2 dBm) input  |
+| Output Limiter     | Yes - at 45 mVpp (-23.0 dBm) input  |
+
+For the overall circuit, the highest input power where there is clearly no distortion is **-24 dBm (40 mVpp)**. 
+
+Additionally, the power level at each point in the circuit was measured to be a maximum of 14.5 dBm (under a -16 dBm input signal), well within the operating conditions of the RF components.
+
+**Note:** All Vpp to dBm power conversions are done for a 50&Omega; system
+
+
+### Switching Time
+The switching time was measured using an oscilloscope with the circuit connected and controlled by the lab Borealis setup running Normalscan. The switching times were measured to be:
+- TX to RX: 30 ns
+- RX to TX: 30 ns
+
+Additionally, the video leakage (switching noise) was measured for this circuit. This was measured for two cases: RF signal connected to the input, and no signal connected to the input (only showing the video leakage). The results are as follows:
+- TX to RX: 408 mVpp (-3.8 dBm) spike that dissapears after 300 ns. The spike is noticeable for low input power levels (10 mVpp or -36 dBm), but less noticeable for higher levels (40 mVpp or -24 dBm)
+- RX to TX: 92 mVpp (-16.7 dBm) spike that dissapears after 50 ns. The spike is not noticeable for any input power levels.
+
+
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="leakage_sw_offside_v4" 
+       src="https://github.com/user-attachments/assets/bf5b60dd-1d43-4924-97b0-9b3567049d4f"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="leakage_sw_onside_v4" 
+       src="https://github.com/user-attachments/assets/5713d2c1-c2b0-4bcc-ba7e-ea38a918eaef"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 9: Measured v4.0 circuit video leakage
+</p>
+
+The video leakage spikes when the circuit has no input RF signal are shown above in Figure 9. The left plot shows the RX to TX transition, while the right plot shows the TX to RX transition.
+
+
+### On-site Testing
+On August 14, 2024 the v4.0 boards were brought out to the Saskatoon radar site for testing. They were installed on the following receive paths:
+- Main #00
+- Interferometer #01
+- Interferometer #02
+
+Antennas IQ plots collected while the radar ran its regular operating schedule showed identical performance as the existing receive path circuitry. The TX pulse suppression looked slightly improved and the received signal power looked identical.
+
+Additionally, the radar was ran in engineering-debug mode to collect some raw RF data to see transmitted/received pulses. Plots comparing the new versus old system are shown below in Figure 10, comparing receive paths for antenna #0 (new) and #1 (old):
+
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="new_rx_path" 
+       src="https://github.com/user-attachments/assets/e4bd39e1-a359-4d2f-91a6-a3ac46ff2c47"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="old_rx_path" 
+       src="https://github.com/user-attachments/assets/b9ab56b1-b585-42b2-ac29-d963ba4df3f3"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 10: Raw RF Plots: New RX path (left) versus old RX path (right)
+</p>
+
+The new circuit improved the TX pulse suppression by ~5 dB, and additionally suppressed some switching noise at the RX to TX switching boundary.
+
+
+#### Interferometer Issues 
+Following the at-site test, two v4.0 boards were left connected to interferometer channels I1 and I2. These receive paths both worked initially, but on August 23rd (nine days after installation) they both stopped working. This outage lined up with a lightning storm in Saskatoon. Both boards were discovered to have broken RF components (both RF switches and amplifiers) - the input limiter did not protect these components successfully. After some more testing, the circuits were left at Saskatoon again, this time with external [VLM-52-S+](https://minicircuits.com/WebStore/dashboard.html?model=VLM-52-S%2B) SMA-packages limiters attached to the inputs. After this change, the circuits worked and didn't break again.
+
+The problem was likely the input limiter (CLA4610), as it didn't save the board.....
+
 
 # Version 4.1
 
