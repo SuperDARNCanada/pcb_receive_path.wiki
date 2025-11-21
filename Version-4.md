@@ -197,6 +197,22 @@ A custom front enclosure face was created as a PCB (see Figure 4).
 
 
 ## Testing
+### Assembly
+
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="v4.0_assembled_pcb" 
+       src="https://github.com/user-attachments/assets/84f16936-ed41-43f5-9df3-ed3295dfb0d0"
+       height="300" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="v4.0_assembled_enclosure" 
+       src="https://github.com/user-attachments/assets/5e7f743d-8931-4551-9206-e6d63ffbe371"
+       height="300" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 8: Assembled v4.0 board
+</p>
+
 
 # Version 4.1
 
