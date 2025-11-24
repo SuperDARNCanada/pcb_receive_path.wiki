@@ -21,11 +21,11 @@ The fourth revision of the RX path circuitry is mostly a refinement of the previ
 - RF component ordering was modified so the first RF switch is ahead of the amplifiers. This is to ensure the signal amplified is always low enough that the amplifiers operate safely.
 - Several components were swapped out for equivalent components that were more affordable and more suited for this application. The limiters were changed to pin diodes, the attenuator was changed to a lower-power model, and the second amplifier was changed to a cheaper gain-block amplifier (instead of a low-noise amplifier).
 - LED indicators of power levels and TR logic state were added
-- Designed to fit within a smaller extruded enclosure, with all I/O connections interfaced through the edge of the board
+- The board was designed to fit within a smaller extruded enclosure, with all I/O connections interfaced through one edge of the board
 
 Testing of the circuit was generally successful and the circuit worked as expected. The only issue that arose was regarding the input limiter - the selected limiter didn't clamp the input power to a low enough level to protect the circuit. Changing the input limiter to the same as the output limiter solved this issue.
 
-Following successful testing, v4.2 boards were installed at the Saskatoon radar site for all receive paths.
+Following successful testing, v4.1 boards were installed at the Saskatoon radar site for all receive paths. On future site visits, v4.2 boards will be installed at the remaining SuperDARN Canada radar sites.
 
 
 # Version 4.0
@@ -403,6 +403,26 @@ Once all the boards were assembled properly, S21 and S11 measurements were recor
 </p>
 
 
+The assembled v4.1 boards were installed at the Saskatoon radar site on October 2, 2025. 
+- Main array RX path boards were installed within the transmitter boxes, replacing the previously used Mini-Circuits pre-amps. The 15V and TR inputs were connected via the screw terminals within the transmitter. The RX path enclosure was fixed within the transmitter using double-sided hook-and-loop tape.
+- Interferometer RX path boards were installed on the interferometer pre-amp plate, same place the previously used pre-amps were installed. A Mini-Circuits SMA-packaged limiter was installed on the RF input of the circuit to compensate for the input limiter and protect against overvoltage due to lightning. These were not neccessary for the main array paths as the high- and low-power TR switches protect the circuitry.
+
+The newly installed RX path boards are shown below:
+
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="board_comp_on" 
+       src="https://github.com/user-attachments/assets/229e6ff1-c2b7-4647-be93-9b2fccd3f4d1"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="board_comp_off" 
+       src="https://github.com/user-attachments/assets/f34a6076-ab2c-4c54-ab01-80bd8abe6fb4"
+       width="400" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 15: v4.1 installed at Saskatoon site
+</p>
+
 # Version 4.2
 
 <p align="center">
@@ -416,16 +436,72 @@ Once all the boards were assembled properly, S21 and S11 measurements were recor
          width="400" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure 5:</b> RX Path v4.2 Board Renders
+    <b>Figure 16:</b> RX Path v4.2 Board Renders
   </div>
 </p>
-
-
-
 
 **Circuit Schematic:** [receive_path_schematic_v4.2.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.2/receive_path_schematic.pdf)
 
 **KiCad Project:** [v4.0](https://github.com/SuperDARNCanada/pcb_front_end/tree/v4.2)
+
+### Design
+The only change in this revision was the input limiter - it was changed to the same device as the output limiter ([SMP1330-005LF](https://www.mouser.ca/datasheet/2/472/SMP1330_Series_200050N-3050077.pdf)). This was decided after completing the following limiter testing and analysis.
+
+#### Limiter Testing
+
+Test setup: Use the signal generator (AFG) of an oscilloscope to generate a maximum RF signal (12 dBm for our oscilloscope) into the limiter and compare the input/output waveforms
+
+- Port 1 of oscilloscope: Output of limiter
+- Port 2 of oscilloscope: Tee connected to AFG and input of limiter
+- AFG of oscilloscope: Generate 2.5 Vpp (12 dBm) 12 MHz signal
+
+The limiters tested:
+
+- [VLM-52-S+](https://minicircuits.com/pdfs/VLM-52-S+.pdf): SMA coax in-line limiter
+- [VLM-33W-2W-S+](https://www.minicircuits.com/pdfs/VLM-33W-2W-S+.pdf): SMA coax in-line limiter
+- [RLM-521-2WL+](https://www.minicircuits.com/pdfs/RLM-521-2WL+.pdf): v3.0 input SMD limiter
+- [RLM-33-2W+](https://www.minicircuits.com/pdfs/RLM-33-2W+.pdf): v3.0 output SMD limiter
+- [CLA4610-085LF](https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/1901-2000/CLA4610_085LF_203116D.pdf): v4.0 input SMD limiter, pin diode
+- [SMP1330-005LF](https://www.mouser.ca/datasheet/2/472/SMP1330_Series_200050N-3050077.pdf): v4.0 output SMD limiter, pin diode
+
+The results of the tests are shown below in Figure 17. Two measurements were taken for each limiter: the maximum input power where no distortion is visible in the output waveform, and the output power under an input of 12 dBm. Specifications from each limiter's respective datasheet are also listed in the table.
+
+<p align="center">
+  <picture>
+    <img width="600" alt="v4.0 enclosure face" src="https://github.com/user-attachments/assets/590020bd-4509-4695-9f91-5c8d66dffa4e">
+  </picture>
+  <br>
+  Figure 17: RX Path v4.0 Enclosure Front Panel
+</p>
+
+Things noticed from these tests: 
+- The v4.0 input limiter has a much higher spec'd maximum limiting output (+34 dBm compared to <15 dBm). This may be why the circuits failed during the lightning storm - the limiter "limited" the heightened power, but not to a low enough level to protect the circuitry
+- RLM-521 limits the RF signal appx 10 dBm earlier than the rest of the limiters
+- All other limiters let signal pass through until ~7 dBm, and immediately start attenuating/limiting the signal at this point. The max limiting output for these limiters is all <15 dBm, which is within the operating specs for the RF components of this circuit.
+
+The conclusion of this analysis is that the input limiter choseon for v4.0 (CLA4610) doesn't limit enough, and allows too large of a signal through in special circumstances. From the analysis, the output limiter (SMP1330) seems like it would work as the input limiter also.
+
+### Assembly and Testing
+The v4.2 board was ordered from Elecrow, instead of OshPark. The board was also ordered to be assembled by Elecrow, with all surface-mount components sources and soldered onto the board by Elecrow. The price of this was much cheaper than purchasing the boards and components separately and assembling them ourselves in the lab. It took 2-3 weeks for Elecrow to assemble and ship the boards.
+
+Once we received the boards, the following assembly was done:
+- The boards were slightly too wide for the enclosures, and had to be sanded down to fit
+- All through-hole components were ordered separately and manually hand-soldered to the boards in the lab. The SMA connectors had to be properly lined up to fit within the enclosure front plate.
+
+For this batch, 50 boards were purchased and assembled. All of these boards were tested and measured using a TRVNA, with S21 and S11 measurements recorded. Beyond verifying that each board works, the goal of these tests were to measure the phase shift across all boards. Using this phase data, a subset of the 50 boards can then be selected to be used at a radar site to limit the overall phase difference. This was done to get two sets of RX path boards for two different radar sites. The magnitude and phase differences for these two sets of RX path boards is shown below in Figure 18. 
+
+<p align="center">
+  <picture>
+    <img width="800" alt="v4.0 enclosure face" src="https://github.com/user-attachments/assets/53ef813d-a635-4d3b-b62e-efadfd32128a">
+  </picture>
+  <br>
+  Figure 17: RX path v4.2 phase/magnitude variation
+</p>
+
+By taking a subset of the assembled boards, the 20-board sets for each site have minimal phase/amplitude variation across the 20 boards (approximately less than 4 degrees phase variation for both sets). This ensures that minimal phase change is intruduced within the RX path  circuitry.
+
+These two sets of v4.2 RX path boards were installed at the Rankin Inlet and Clyde River radar sites in July 2025.
+
 
 ## Final Schematics
 
