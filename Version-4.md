@@ -361,9 +361,11 @@ The following small changes were made for v4.1:
 
 ## Testing
 For v4.1, enough boards (21x) were purchased to install the system fully at the Saskatoon radar site. The PCBs were purchased from OshPark and assembled in the lab by hand using the v4.0 stencil and reflow oven. Assembly and testing all 21 boards by hand took about two weeks. Some notes from assembly:
-- All components except the LPF, +/- 5V LEDs, and input voltage plug were baked in the reflow oven. Many of the through-hole SMA connectors didn't solder correctly within the reflow oven and had to be touched up by hand.
+- All components except the LPF, +/- 5V LEDs, and input voltage jack were baked in the reflow oven. Many of the through-hole SMA connectors didn't solder correctly within the reflow oven and had to be touched up by hand.
 - Reflow soldering the small RF components with tiny pins was troublesome. Less than half the boards worked properly after the initial soldering attempt - many of them had incorrectly soldered components. The troublesome components were determined via testing with the VNA and were re-soldered by heating the board with a solder gun and applying more solder if required. This method wasn't fool proof, as some components had to be re-soldered multiple times.
-- Cables were made...
+- Custom cables were made for the differential TR input and power input
+   - For differential TR: Molex Nano connector
+   - For power: Special locking power plug
 
 <div align="center" style="display: inline-block; text-align: center;">
   <img alt="assembly_pic" 
@@ -376,13 +378,30 @@ For v4.1, enough boards (21x) were purchased to install the system fully at the 
        style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
 </div>
 <p align="center" style="margin-bottom: 20px;">
-  Figure 10: Raw RF Plots: New RX path (left) versus old RX path (right)
+  Figure 13: v4.1 assembly
 </p>
 
 To verify the boards were assembled correctly, the following tests were done:
 1. Power on the board and verify the power supplies work (LEDs light up)
 2. Connect the TRVNA to the input and output of the board and verify the through connections is valid. The board should have +30 dB amplification and -80 dB isolation. Manually switch the board from TX and RX mode using the TR jumper.
 3. Connect a TR input to the circuit and confirm the board can switch between TX and RX mode from the external TR input.
+
+Once all the boards were assembled properly, S21 and S11 measurements were recorded for each board using the Copper Mountain TRVNA. To verify that all boards have identical gain and phase, the plots shown below in Figure 14 were made. These plots confirm that all 20 RX path boards have the same gain and won't introduce unintentional phase shifts to the received data.
+
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="board_comp_on" 
+       src="https://github.com/user-attachments/assets/9ded2a37-14d1-489e-9997-345fac526a4f"
+       width="800" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="board_comp_off" 
+       src="https://github.com/user-attachments/assets/a26e86a8-c5bd-4ee7-90c9-df30f62e7dd6"
+       width="800" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 14: v4.1 VNA measurement comparison
+</p>
+
 
 # Version 4.2
 
