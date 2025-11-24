@@ -314,9 +314,6 @@ The new circuit improved the TX pulse suppression by ~5 dB, and additionally sup
 #### Interferometer Issues 
 Following the at-site test, two v4.0 boards were left connected to interferometer channels I1 and I2. These receive paths both worked initially, but on August 23rd (nine days after installation) they both stopped working. This outage lined up with a lightning storm in Saskatoon. Both boards were discovered to have broken RF components (both RF switches and amplifiers) - the input limiter did not protect these components successfully. After some more testing, the circuits were left at Saskatoon again, this time with external [VLM-52-S+](https://minicircuits.com/WebStore/dashboard.html?model=VLM-52-S%2B) SMA-packages limiters attached to the inputs. After this change, the circuits worked and didn't break again.
 
-The problem was likely the input limiter (CLA4610), as it didn't save the board.....
-
-
 # Version 4.1
 
 <p align="center">
@@ -330,13 +327,62 @@ The problem was likely the input limiter (CLA4610), as it didn't save the board.
          width="400" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure 4:</b> RX Path v4.1 Board Renders
+    <b>Figure 11:</b> RX Path v4.1 Board Renders
+  </div>
+</p>
+
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="render_v4.2 enclosure diff" 
+         src="https://github.com/user-attachments/assets/c4b728a0-f425-45f1-9dfa-b9d2ade4e21a" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="render_v4.2 enclosure SMA" 
+         src="https://github.com/user-attachments/assets/2f339667-0909-4914-8af8-04ad6f50df24" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    <b>Figure 12:</b> RX Path v4.1 Enclosure Front Panel
   </div>
 </p>
 
 **Circuit Schematic:** [receive_path_schematic_v4.1.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.1/receive_path_schematic_v4.1.pdf)
 
 **KiCad Project:** [v4.1](https://github.com/SuperDARNCanada/pcb_front_end/tree/v4.1)
+
+
+## Design
+The following small changes were made for v4.1:
+- Fixed LED orientation
+- Made two separate enclosure front plates, one for each TR input option
+- Adjusted silkscreen so no writing is cut off
+- Slightly modified PCB dimensions to better fit in the enclosure
+
+
+## Testing
+For v4.1, enough boards (21x) were purchased to install the system fully at the Saskatoon radar site. The PCBs were purchased from OshPark and assembled in the lab by hand using the v4.0 stencil and reflow oven. Assembly and testing all 21 boards by hand took about two weeks. Some notes from assembly:
+- All components except the LPF, +/- 5V LEDs, and input voltage plug were baked in the reflow oven. Many of the through-hole SMA connectors didn't solder correctly within the reflow oven and had to be touched up by hand.
+- Reflow soldering the small RF components with tiny pins was troublesome. Less than half the boards worked properly after the initial soldering attempt - many of them had incorrectly soldered components. The troublesome components were determined via testing with the VNA and were re-soldered by heating the board with a solder gun and applying more solder if required. This method wasn't fool proof, as some components had to be re-soldered multiple times.
+- Cables were made...
+
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="assembly_pic" 
+       src="https://github.com/user-attachments/assets/28756545-eff7-4fee-8724-64d1b532864d"
+       width="488" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="assembly_pic" 
+       src="https://github.com/user-attachments/assets/efb3fc9e-7579-4b27-938a-98e5a87222c9"
+       width="353" 
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
+<p align="center" style="margin-bottom: 20px;">
+  Figure 10: Raw RF Plots: New RX path (left) versus old RX path (right)
+</p>
+
+To verify the boards were assembled correctly, the following tests were done:
+1. Power on the board and verify the power supplies work (LEDs light up)
+2. Connect the TRVNA to the input and output of the board and verify the through connections is valid. The board should have +30 dB amplification and -80 dB isolation. Manually switch the board from TX and RX mode using the TR jumper.
+3. Connect a TR input to the circuit and confirm the board can switch between TX and RX mode from the external TR input.
 
 # Version 4.2
 
@@ -355,20 +401,7 @@ The problem was likely the input limiter (CLA4610), as it didn't save the board.
   </div>
 </p>
 
-<p align="center">
-  <div align="center" style="display: inline-block; text-align: center;">
-    <img alt="render_v4.2 enclosure diff" 
-         src="https://github.com/user-attachments/assets/c4b728a0-f425-45f1-9dfa-b9d2ade4e21a" 
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <img alt="render_v4.2 enclosure SMA" 
-         src="https://github.com/user-attachments/assets/2f339667-0909-4914-8af8-04ad6f50df24" 
-         width="400" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <br>
-    <b>Figure 5:</b> RX Path v4.2 Enclosure Front Panel
-  </div>
-</p>
+
 
 
 **Circuit Schematic:** [receive_path_schematic_v4.2.pdf](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.2/receive_path_schematic.pdf)
