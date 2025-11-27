@@ -31,20 +31,20 @@ Features:
 
 <p align="center">
   <picture>
-    <img width="912" alt="electrical_specs" src="https://github.com/user-attachments/assets/9630f267-f769-45ee-a3b9-51425a781294" />
+    <img width="800" alt="electrical_specs" src="https://github.com/user-attachments/assets/9630f267-f769-45ee-a3b9-51425a781294" />
   </picture>
 </p>
 
 <div align="center" style="display: inline-block; text-align: center;">
   <img alt="device_limits" 
        src="https://github.com/user-attachments/assets/b402711f-14b6-40c2-91b2-03c78a7b4895" 
-       width="380" 
-       hspace="103"
+       width="333" 
+       hspace="90"
        style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
   <img alt="tr_logic" 
        src="https://github.com/user-attachments/assets/ff27f387-9094-4997-9efc-813a42721ca1" 
-       width="322" 
-       hspace="103"
+       width="282" 
+       hspace="90"
        style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
 </div>
 
