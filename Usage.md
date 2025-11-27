@@ -1,6 +1,6 @@
 # Datasheet
 ## Overview
-The SuperDARN Receive Path board 
+The SuperDARN Canada receive path amplification circuitry. This device is used to condition the received signal from the antenna and pre-amplify and filter the signal. The circuit is designed to work with the pulsed radar system, where the received signal is only amplified when the radar is receiving (RX mode), and suppress the signal when the radar is transmitting (TX mode). Additionaly circuitry protects the circuit from high power events...
 
 Features:
 - Frequency range: 2 - 22 MHz
@@ -13,24 +13,42 @@ Features:
 
 ## Inputs/Outputs
 
+<p align="center">
+  <picture>
+    <img width="600" alt="v4.0 enclosure face" src="https://github.com/user-attachments/assets/d64d77cb-d149-4e44-b09f-76d7bf671ae7">
+  </picture>
+</p>
 
+| Input/Output | Connector          | Description                                       |
+|--------------|--------------------|---------------------------------------------------|
+| RF In        | SMA-F              | RF input to the circuit.                          |
+| RF Out       | SMA-F              | RF output from the circuit.                       |
+| TR In        | Molex Nano / SMA-F | Differential / Single-ended TX/RX control signal  |
+| PWR In       | 2mm Barrel Jack    | DC power input to the circuit.                    |
 
 
 ## Electrical Specifications
 
 <p align="center">
   <picture>
-    <img width="912" alt="electrical_specs" src="https://github.com/user-attachments/assets/51303c56-96d3-48fa-ab2f-7e2edc175ffa" />
+    <img width="912" alt="electrical_specs" src="https://github.com/user-attachments/assets/9630f267-f769-45ee-a3b9-51425a781294" />
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <img width="380" alt="device_limits" src="https://github.com/user-attachments/assets/b402711f-14b6-40c2-91b2-03c78a7b4895" />
-  </picture>
-</p>
+<div align="center" style="display: inline-block; text-align: center;">
+  <img alt="device_limits" 
+       src="https://github.com/user-attachments/assets/b402711f-14b6-40c2-91b2-03c78a7b4895" 
+       width="380" 
+       hspace="103"
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+  <img alt="tr_logic" 
+       src="https://github.com/user-attachments/assets/ff27f387-9094-4997-9efc-813a42721ca1" 
+       width="322" 
+       hspace="103"
+       style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+</div>
 
-## Plots
+## RF Characteristic Plots
 The following plots are the average of 20x assembled v4.2 boards measured with a VNA. Notable plots:
 - S21 Log Mag: Gain/Isolation of the circuit
 - S11 SWR: Input VSWR of the circuit
