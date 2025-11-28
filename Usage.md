@@ -39,12 +39,12 @@ Features:
   <img alt="device_limits" 
        src="https://github.com/user-attachments/assets/b402711f-14b6-40c2-91b2-03c78a7b4895" 
        width="333" 
-       hspace="88"
+       hspace="80"
        style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
   <img alt="tr_logic" 
        src="https://github.com/user-attachments/assets/ff27f387-9094-4997-9efc-813a42721ca1" 
        width="282" 
-       hspace="88"
+       hspace="80"
        style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
 </div>
 
