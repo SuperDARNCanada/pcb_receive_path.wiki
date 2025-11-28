@@ -20,7 +20,7 @@ The major changes in this revision were:
 - T/R signal control of amplifiers was removed - amplifiers will stay on 100% of the time
 - A second RF switch was added for increased circuit suppression during TX mode
 - Replaced variable attenuator with fixed attenuator, removed control circuitry for variable attenuator
-- Added additional RF limiter at output of circuit for protection of subsequent devices (USRPs)
+- Added additional RF limiter at the output of the circuit for protection of subsequent devices (USRPs)
 - Designed the board to fit within an enclosure ([AN-2813-AB](https://www.digikey.ca/en/products/detail/bud-industries/AN-2813-AB/5775319))
 
 Testing was generally successful, and the board worked as expected. The gain of the whole circuit is +39 dB, and the suppression is more than 100 dB. The main issue that arose from testing was the circuit's switching ability under high input power. The issue was resolved by moving one of the two RF switches to the front of the circuit. 
@@ -49,7 +49,7 @@ Testing was generally successful, and the board worked as expected. The gain of 
 The main circuit schematic changes are as follows:
 - The low-noise amplifiers are no longer turned on/off with the enable pin of the amplifier - they will stay powered on 100% of the time. The !TR signal generation circuitry was thus removed. The amplifier component was kept the same ([TSS-13LN+](https://www.minicircuits.com/pdfs/TSS-13LN+.pdf)) as extras were on hand.
 - A second, identical RF switch was added to the RF path right after the first switch
-- The variable attenuator and related control circuitry was removed. In its place, a fixed, passive attenuator was added. The attenuator chosen was a 5 dB passive attenuator [QAT-5+](https://www.minicircuits.com/pdfs/QAT-5+.pdf). This attenuator was placed after the pair of amplifiers.
+- The variable attenuator and related control circuitry were removed. In its place, a fixed, passive attenuator was added. The attenuator chosen was a 5 dB passive attenuator [QAT-5+](https://www.minicircuits.com/pdfs/QAT-5+.pdf). This attenuator was placed after the pair of amplifiers.
 - A second RF limiter was added to the output of the circuit. The goal was to keep the circuit output < 10 dBm at all times, to protect the N200s connected to it. The selected limiter was [RLM-33-2W+](https://www.minicircuits.com/pdfs/RLM-33-2W+.pdf)
 
 ## Circuit Protection Analysis
@@ -90,7 +90,7 @@ Using the two extra components, the power analysis was done again:
   Figure 4: Circuit power analysis for v3.0 board
 </p>
 
-The analysis shows that for typical input power levels of ionospheric echos (-35 dBm) there is no compression or distortion of the signal (theoretically). Additionally, the power levels at all points in the circuit are below the max operating range for each RF component.
+The analysis shows that for typical input power levels of ionospheric echos (-35 dBm), there is no compression or distortion of the signal (theoretically). Additionally, the power levels at all points in the circuit are below the maximum operating range for each RF component.
 
 ## Board design
 The PCB was designed to fit within the [AN-2813-AB](https://www.digikey.ca/en/products/detail/bud-industries/AN-2813-AB/5775319) box enclosure. The enclosure has mount points where the PCB would attach with some machine screws. To interface with the new enclosure, the I/O connections of the board were changed as follows:
@@ -153,7 +153,7 @@ Using the same test setup as previous versions, the switching time between TX an
 
 ## Testing at Site
 The v3.0 boards were tested at the Saskatoon radar site on July 8th, 2024. The goal of these tests was to verify that the circuit 
-a) amplifies the received signal at least as good as the existing pre-amps
+a) amplifies the received signal at least as well as the existing pre-amps
 b) suppressed the transmit pulse more than the existing design, and
 c) switches between TX and RX modes fast enough.
 
@@ -200,7 +200,7 @@ These plots show that the v3.0 board does **not** work correctly for the interfe
 ## Investigating interferometer switching issue
 The v3.0 circuit has a very slow turn-on time (TX to RX) when connected to the interferometer, but not when connected to the main array. The differences between the interferometer and the main array receive paths:
 - How the TR signal is input (SMA cable vs differential)
-- The main array has switches ahead of the RX circuit, the interferometer doesn't. As a result, the maximum input power to the interferometer was +8 dBm, while for the main array it was -29 dBm.
+- The main array has switches ahead of the RX circuit; the interferometer doesn't. As a result, the maximum input power to the interferometer was +8 dBm, while for the main array it was -29 dBm.
 
 The goal is to replicate this issue in the lab so it is visible on the oscilloscope. Once this is done, a solution can be developed. 
 
@@ -230,7 +230,7 @@ This is the same behaviour that was shown during the site test. To determine wha
   Figure 8: High input power switching test after modification
 </p>
 
-**Conclusion:** The problem was caused by the second amplifier operating with too high of an input power. It seems that the second amplifier turned itself off to protect itself, thus the slow turn-on time. To fix this issue, the RF switches can be re-ordered so one of them is ahead of the amplifiers. This way, during TX mode, the input signal to the amplifiers will always be at a low enough level.
+**Conclusion:** The problem was caused by the second amplifier operating with too high an input power. It seems that the second amplifier turned itself off to protect itself, thus the slow turn-on time. To fix this issue, the RF switches can be re-ordered so one of them is ahead of the amplifiers. This way, during TX mode, the input signal to the amplifiers will always be at a low enough level.
 
 # Final Schematics
 
