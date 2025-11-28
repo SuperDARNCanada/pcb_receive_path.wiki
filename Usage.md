@@ -1,4 +1,4 @@
-# Datasheet
+# # Datasheet
 ## Overview
 The SuperDARN Canada receive path amplification circuitry. This device is used to condition the received signal from the antenna and pre-amplify and filter the signal. The circuit is designed to work with the pulsed radar system, where the received signal is only amplified when the radar is receiving (RX mode), and suppress the signal when the radar is transmitting (TX mode). Additionaly circuitry protects the circuit from high power events...
 
@@ -39,12 +39,12 @@ Features:
   <img alt="device_limits" 
        src="https://github.com/user-attachments/assets/b402711f-14b6-40c2-91b2-03c78a7b4895" 
        width="333" 
-       hspace="45"
+       hspace="88"
        style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
   <img alt="tr_logic" 
        src="https://github.com/user-attachments/assets/ff27f387-9094-4997-9efc-813a42721ca1" 
        width="282" 
-       hspace="45"
+       hspace="88"
        style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
 </div>
 
