@@ -1,6 +1,6 @@
-# # Datasheet
+# Datasheet
 ## Overview
-The SuperDARN Canada receive path amplification circuitry. This device is used to condition the received signal from the antenna and pre-amplify and filter the signal. The circuit is designed to work with the pulsed radar system, where the received signal is only amplified when the radar is receiving (RX mode), and suppress the signal when the radar is transmitting (TX mode). Additionaly circuitry protects the circuit from high power events...
+The SuperDARN Canada receive path amplification circuitry. This device is used to condition the received signal from the antenna by amplifying and filtering the signal. The circuit is designed to work with the pulsed radar system, where the received signal is only amplified when the radar is receiving (RX mode), and suppress the signal when the radar is transmitting (TX mode). Additionaly circuitry protects the circuit against high-power inputs and ensures devices operate within their limits.
 
 Features:
 - Frequency range: 2 - 22 MHz
@@ -10,6 +10,16 @@ Features:
 - Switching time between TX and RX modes: 30 ns
 - Internal circuit protection via pin-diode limiters
 - TX/RX mode switching via two different input options
+- Circuit protected against up to 1 W input power
+
+A simplified block diagram of the RF devices contained within the circuit is shown below.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5549c4cd-a66b-4527-8327-a5702898f905">
+    <img alt="Version 4 flow chart" src="https://github.com/user-attachments/assets/4e611c68-f381-4e85-a0ca-f87c4124bc11">
+  </picture>
+</p>
 
 ## Inputs/Outputs
 
@@ -19,6 +29,8 @@ Features:
   </picture>
 </p>
 
+<div align="center">
+
 | Input/Output | Connector          | Description                                       |
 |--------------|--------------------|---------------------------------------------------|
 | RF In        | SMA-F              | RF input to the circuit.                          |
@@ -26,6 +38,7 @@ Features:
 | TR In        | Molex Nano / SMA-F | Differential / Single-ended TX/RX control signal  |
 | PWR In       | 2mm Barrel Jack    | DC power input to the circuit.                    |
 
+</div>
 
 ## Electrical Specifications
 
@@ -71,6 +84,21 @@ The following plots are the average of 20x assembled v4.2 boards measured with a
 
 
 # Assembly instructions
+Parts list: [digikey_component_list.csv](https://github.com/SuperDARNCanada/pcb_front_end/blob/v4.2/digikey_component_list.csv)
+
+Circuit KiCad project: [receive_path](https://github.com/SuperDARNCanada/pcb_front_end/tree/v4.2/receive_path)
+
+Enclosure: 
+
+Cost breakdown:
+
+| Cost per board (x50 assemblies) | Hand assembly | Factory assembly |
+|---------------------------------|---------------|------------------|
+| PCB + Assembly                  | $5.05         | $9.25            |
+| Components                      | $130.43       | $103.51          |
+| Enclosure, connectors, cables   | $47.06        | $47.06           |
+| **Total**                       | **$182.54**   | **$159.81**      |
+
 - List of digikey parts
 - Highlight cost?
 - Photos etc of when I assembled it
