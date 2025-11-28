@@ -41,7 +41,7 @@ The RF components of this board are:
 All of these components are basically surface-mount equivalents of the individual components on the pre-amp plate. 
 
 ### Power Supply
-Since the RX boxes will likely be placed within the transmitters, it is convenient to use the 15 V power rails within the transmitters. To do this, a voltage regulator is required to drop the 15 V to a usable 8 V and 5 V. For this initial revision, two linear voltage regulators were selected:
+Since the RX boxes will likely be placed within the transmitters, it is convenient to use the transmitters' 15 V power rails. To do this, a voltage regulator is required to drop the 15 V to a usable 8 V and 5 V. For this initial revision, two linear voltage regulators were selected:
 - A fixed 8 V linear regulator, converting the 15 V input to 8 V. Powers the low-noise amplifier.
 - A fixed 5 V linear regulator, converting the 8 V input to 5 V. Powers the differential receiver and switch.
 
@@ -88,13 +88,13 @@ Testing photos and data are available here: [rxpath_design/v1.1/](https://drive.
 
 ### Testing steps
 Specific testing steps taken:
-- All components were hand-soldered onto the board. Thus, as each of the smallest components were soldered on, each connection was tested and verified using a multimeter.
+- All components were hand-soldered onto the board. Thus, as each of the smallest components was soldered on, each connection was tested and verified using a multimeter.
 - Power regulators and differential signal inputs were tested first using the test points. If they didn't work, the soldering was inspected, and any issues were fixed. 
 - Using an oscilloscope, the TX and RX switching of the board was tested:
   - The TR+ and TR- inputs of the board were connected to the differential T/R outputs of an N200. RF output from an N200 was connected to the input of the board, and the output to the oscilloscope. Power was provided by a bench-top power supply.
   - The oscilloscope was triggered externally from the T/R signal from an N200 in our lab setup. Borealis was turned on so the T/R signals from the N200s would trigger.
   - Using the oscilloscope, the following was verified:
-    - The T/R signal input to the board was converted to a TTL logic signal correctly, as shown by the TR testpoint
+    - The T/R signal input to the board was converted to a TTL logic signal correctly, as shown by the TR test point
     - The transmitted signal input to the board is suppressed correctly during TX mode, and the signal during RX mode is amplified
     - The switching time between RX and TX modes was fast (measured 1 &mu;s)
     - Verified the sinusoid shape is clean, with no distortion or artifacts
