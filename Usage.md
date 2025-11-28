@@ -1,6 +1,6 @@
 # Datasheet
 ## Overview
-The SuperDARN Canada receive path amplification circuitry. This device is used to condition the received signal from the antenna by amplifying and filtering the signal. The circuit is designed to work with the pulsed radar system, where the received signal is only amplified when the radar is receiving (RX mode), and suppress the signal when the radar is transmitting (TX mode). Additionaly circuitry protects the circuit against high-power inputs and ensures devices operate within their limits.
+The SuperDARN Canada receive path amplification circuitry. This device is used to condition the received signal from the antenna by amplifying and filtering the signal. The circuit is designed to work with the pulsed radar system, where the received signal is only amplified when the radar is receiving (RX mode), and suppress the signal when the radar is transmitting (TX mode). Additionally, circuitry protects the circuit against high-power inputs and ensures devices operate within their limits.
 
 Features:
 - Frequency range: 2 - 22 MHz
@@ -107,7 +107,7 @@ The cost breakdown for these two options is shown below. This breakdown is for a
 | Enclosure, connectors, cables   | $47.06        | $47.06           |
 | **Total**                       | **$182.54**   | **$159.81**      |
 
-Despite the extra cost to assemble the PCBs, factory assembly is cheaper as Elecrow is able to source components at a better cost than available on Digikey. Additionally, having a factory assemble the PCBs is much faster and higher quality than hand assembly.
+Despite the extra cost to assemble the PCBs, factory assembly is cheaper as Elecrow is able to source components at a better cost than available on Digikey. Additionally, having a factory assemble the PCBs is much faster and of higher quality than hand assembly.
 
 <p align="center">
   <picture>
@@ -128,12 +128,12 @@ Despite the extra cost to assemble the PCBs, factory assembly is cheaper as Elec
 </p>
 
 ## Testing
-To check that the boards are working correctly, using a VNA verify the following:
-- During RX mode S21 Log Mag (Gain) is ~30 dB
-- During TX mode S21 Log Mag (Isolation) is < -60 dB
+To check that the boards are working correctly, using a VNA, verify the following:
+- During RX mode, S21 Log Mag (Gain) is ~30 dB
+- During TX mode, S21 Log Mag (Isolation) is <-60 dB
 - Check that the board can switch between TX and RX mode using the selected TR input
 
-It is possible to minimize the phase difference between a selected set of RX path boards. This is useful if a large order of RX path boards are being assembled at the same time for multiple radar sites. To do this:
+It is possible to minimize the phase difference between a selected set of RX path boards. This is useful if a large order of RX path boards is being assembled at the same time for multiple radar sites. To do this:
 - Measure the S21 Phase of all RX path boards
 - Collect the data for all boards and sort the boards by their phase value at a specific frequency (i.e. 12 MHz)
 - Group RX path boards with similar phase values 
