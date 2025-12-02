@@ -17,6 +17,7 @@ List all components with each:
 </p>
 
 ## Limiter
+### Input Limiter
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -29,11 +30,25 @@ List all components with each:
          height="214" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> Input Limiter
+    Figure 2: Input Limiter
   </div>
 </p>
 
+Limiter selected: [SMP1330-005LF](https://d1ehax0mqsd4rz.cloudfront.net/-/media/SkyWorks/Documents/Products/101-200/SMP1330_Series_200050N.pdf)
 
+**Purpose:** Limit the circuit RF input to a safe level for all devices. Protects the circuit against up to 1 W of continuous wave (CW) power.
+
+**Design:** A detailed comparison of several limiters was done here: [Version 4.2 § Limiter Testing](Version-4#limiter-testing)
+
+Previous devices:
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1 - v3 | [RLM-521+](https://www.minicircuits.com/pdfs/RLM-521-2WL+.pdf)      | Worked well, but quite expensive       |
+| v4.0    | [CLA4610-085LF](https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/1901-2000/CLA4610_085LF_203116D.pdf) | Failed to protect interferometer circuits |
+| v4.2    | [SMP1330-005LF](https://d1ehax0mqsd4rz.cloudfront.net/-/media/SkyWorks/Documents/Products/101-200/SMP1330_Series_200050N.pdf) | Present device |
+
+### Output Limiter
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
     <img alt="lim2_schematic" 
@@ -45,16 +60,23 @@ List all components with each:
          height="232" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> Output Limiter
+    Figure 3: Output Limiter
   </div>
 </p>
 
 Limiter selected: [SMP1330-005LF](https://d1ehax0mqsd4rz.cloudfront.net/-/media/SkyWorks/Documents/Products/101-200/SMP1330_Series_200050N.pdf?rev=8e98cebb3ceb48c6a8b76b74d3bd10d8)
 
 Factors:
-- Limits high gain to specified value
-- Rated for XX W
-- Limits to specific value at output too
+- Limits the output of the circuit to safe level for N200s 
+- Given the max output of pre-amps and switches, the max output of this limiter will be < 10 dBm
+
+Previous devices:
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1 - v2 |            | No output limiter                         |
+| v3      | [RLM-33+](https://www.minicircuits.com/pdfs/RLM-33+.pdf) | Worked well, but quite expensive |
+| v4      | [SMP1330-005LF](https://d1ehax0mqsd4rz.cloudfront.net/-/media/SkyWorks/Documents/Products/101-200/SMP1330_Series_200050N.pdf) | Present device |
 
 ## Low-pass Filter
 
@@ -69,18 +91,24 @@ Factors:
          height="218" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> Low-pass Filter
+    Figure 4: Low-pass Filter
   </div>
 </p>
 
-Filter selected: [SCLF-21.4+](https://www.minicircuits.com/pdfs/SCLF-21.4.pdf?srsltid=AfmBOopg9ClkmeL1oJxLpBgezPm_ccuk5jCkTKdoLqGZx4vSQKL7rIga)
+Filter selected: [SCLF-21.4+](https://www.minicircuits.com/pdfs/SCLF-21.4.pdf)
 
-Factors:
-- DC to 22 MHz filter
-- Rated for 0.5 W
-- Insertion loss low
+**Purpose:** Filter all received signals above the operating range of the radar, including the FM radio band. An equivalent component was present in the pre-existing transmitter receive path.
 
-## Switch
+Design factors:
+- Frequency range: DC to 22 MHz filter
+- Power rating: rated for 0.5 W
+- Low insertion loss
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1 - v4 | [SCLF-21.4+](https://www.minicircuits.com/pdfs/SCLF-21.4.pdf) | Present device |
+
+## RF Switch
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -93,20 +121,29 @@ Factors:
          height="326" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> Switch
+    Figure 5: RF Switch
   </div>
 </p>
 
-Switch selected: [M3SWA2-63DRC+](https://www.minicircuits.com/pdfs/M3SWA2-63DRC+.pdf?srsltid=AfmBOopY6vUyxABwRZOOKUYdBZMusbOrxfh-CNZB0dGn9w1U5-nPOyAa)
+Switch selected: [M3SWA2-63DRC+](https://www.minicircuits.com/pdfs/M3SWA2-63DRC+.pdf)
 
-Factors:
-- Only need positive logic to operate
-- Fast rise/fall time
-- High isolation - 80 dB
-- Absorptive
-- SPDT because they are common
+**Purpose:** Block signals from passing through the circuit when the transmitters are actively transmitting (TX mode), and let them through at all other times (RX mode). Blocking signals during transmit mode protects circuitry from high-power signals and improves the received data by suppressing the transmit pulse. The switch operates using the same transmit/receive (TR) signal that controls the transmitters.
 
-## LNA
+**Design:** The circuit schematic is the recommended application circuit from the switch's datasheet. Two switches were added to maximize the overall signal suppression during TX mode, accounting for additional gain from the two amplifiers. One switch was placed ahead of the amplifiers to ensure that the signal power during TX mode is low enough for proper operation of the amplifiers. Tests were completed to ensure that video leakage from the switches would not affect the received signal - the results are available here: [Version 4.0 § Switching noise investigation](Version-4#switching-noise-investigation)
+
+Design factors:
+- Switching time: as quickly as possible
+- Isolation: 80 dB suppression per switch
+- Simple to use: Only needs positive logic to operate
+- Absorptive switch
+- SPDT switches are commonly available and easy to use
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1 - v4 | [M3SWA2-63DRC+](https://www.minicircuits.com/pdfs/M3SWA2-63DRC+.pdf) | Present device |
+
+## Amplifier
+### Low-noise Amplifier
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -119,7 +156,7 @@ Factors:
          height="328" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> Low-noise Amplifier
+    Figure 6: Low-noise Amplifier
   </div>
 </p>
 
@@ -131,6 +168,45 @@ Factors:
 - 5 V supply voltage
 - Low noise figure
 - High linearity (P1dB 22 dBm)
+
+Previous devices:
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1      | [LHA-13HLN+](https://www.minicircuits.com/pdfs/LHA-13HLN+.pdf) | 8V powered version of present device |
+| v2 - v3 | [TSS-13LN+](https://www.minicircuits.com/pdfs/TSS-13LN+.pdf)   | Power-on capability, similar to present device |
+| v4      | [LHA-13LN+](https://www.minicircuits.com/pdfs/LHA-13LN+.pdf)   | Present device | 
+
+### Gain-Block Amplifier
+
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="amp2_schematic" 
+         src="https://github.com/user-attachments/assets/1fb7bb2a-ad6e-4207-aeb9-4caff33cd572" 
+         height="281" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="amp2_pcb" 
+         src="https://github.com/user-attachments/assets/f5d34209-ce46-4e8e-a372-cf98fafd0b64" 
+         height="281" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    Figure 7: Gain-Block Amplifier
+  </div>
+</p>
+
+Amp selected: [GALI-4+](https://www.minicircuits.com/pdfs/GALI-4+.pdf)
+
+Factors:
+- Cheaper than LNA
+- Noise factor not important for second amp
+- 14 dB gain at 12 MHz
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1      |            | No second amplifier |
+| v2 - v3 | [TSS-13LN+](https://www.minicircuits.com/pdfs/TSS-13LN+.pdf)   | LNA, same as amplifier 1. Overkill for the application. |
+| v4      | [GALI-4+](https://www.minicircuits.com/pdfs/GALI-4+.pdf)       | Present device | 
+
 
 ## Attenuator
 
@@ -145,7 +221,7 @@ Factors:
          height="217" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> Fixed Attenuator
+    <b>Figure 8:</b> Fixed Attenuator
   </div>
 </p>
 
@@ -158,29 +234,15 @@ Factors:
 - Low VSWR
 - Can be swapped with any other value with same footprint (all GAT model attenuators)
 
-## Amp 2
+Previous devices:
 
-<p align="center">
-  <div align="center" style="display: inline-block; text-align: center;">
-    <img alt="amp2_schematic" 
-         src="https://github.com/user-attachments/assets/1fb7bb2a-ad6e-4207-aeb9-4caff33cd572" 
-         height="281" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <img alt="amp2_pcb" 
-         src="https://github.com/user-attachments/assets/f5d34209-ce46-4e8e-a372-cf98fafd0b64" 
-         height="281" 
-         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
-    <br>
-    <b>Figure ??:</b> Gain-block Amplifier
-  </div>
-</p>
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1      |            | No attenuator                             |
+| v2      | [DAT-31R5A-PP+](https://www.minicircuits.com/pdfs/DAT-31R5A-PP+.pdf)   | Variable attenuator, didn't work properly. |
+| v3      | [QAT-8+](https://www.minicircuits.com/pdfs/QAT-8+.pdf) | Higher-power version of present device |
+| v4      | [GAT-8+](https://www.minicircuits.com/pdfs/GAT-8+.pdf) | Present device | 
 
-Amp selected: [GALI-4+](https://www.minicircuits.com/pdfs/GALI-4+.pdf?srsltid=AfmBOorIo7eN_SC1w_N88ujSzEd7TjmJq46tPdpDWkGEI1gsAiUEYLUz)
-
-Factors:
-- Cheaper than LNA
-- Noise factor not important for second amp
-- 14 dB gain at 12 MHz
 
 ## RF probes
 
@@ -195,12 +257,14 @@ Factors:
          height="236" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> RF probes
+    <b>Figure 9:</b> RF probes
   </div>
 </p>
 
+
+
 # Other Integrated Circuits
-## 5 V regulator
+## Voltage regulator
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -213,9 +277,10 @@ Factors:
          height="273" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> 5V regulator
+    <b>Figure 10:</b> 5V regulator
   </div>
 </p>
+
 
 ## Voltage inverter
 
