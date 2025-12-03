@@ -160,10 +160,14 @@ Design factors:
   </div>
 </p>
 
-LNA selected: [LHA-13LN+](https://www.minicircuits.com/pdfs/LHA-13LN+.pdf)
+Low-noise amplifier selected: [LHA-13LN+](https://www.minicircuits.com/pdfs/LHA-13LN+.pdf)
 
-Factors:
-- 1 MHz to 1 GHz
+**Purpose:** The low-noise amplifier (LNA) amplifies the received signal (together with the second amplifier) above the noise floor so that the software-defined radios connected to the circuit's output can properly measure the real received data. The amplifier must be low-noise (have a low noise figure characteristic) so that the amplifier doesn't introduce noise relative to the signal's strength.
+
+**Design:** The LNA circuit is the recommended application circuit shown in the datasheet. In version 2, a LNA with turn on/off capabilities was used in an attempt to increase the isolation/suppression of the circuit during TX mode. However, the turn-on time of the amplifier is quite slow (>100 &mu;s) and didn't work, so the LNAs were set to always on starting in version 3. When testing version 3, it was found that if the input power to the LNA was too high, the device would turn off momentarily. This resulted in slow TX-RX turn-on times for the circuit. To fix this, an RF switch was placed ahead of the amplifiers.
+
+Design factors:
+- Frequency range: 1 MHz to 1 GHz
 - High gain, 24 dB at 12 MHz
 - 5 V supply voltage
 - Low noise figure
@@ -196,10 +200,15 @@ Previous devices:
 
 Amp selected: [GALI-4+](https://www.minicircuits.com/pdfs/GALI-4+.pdf)
 
-Factors:
+**Purpose:** To amplify the received signal following the LNA to the desired level. 
+
+**Design:** The amplifier circuitry was based off the recommended application circuit shown in the datasheet. The same components as the LNA circuitry were used to reduce the overall number of components in the circuit. This amplifier doesn't need to be a LNA, as the signal-to-noise ratio following the LNA is high enough that any noise introduced would not affect the already-amplified signal. To verify this, a calculation of the effective noise figure for cascading amplifiers was done here: [Version 4.0 § Noise figure analysis](Version-4#noise-figure-analysis).
+
+Design factors:
+- Enough gain to reach desired level - 14 dB gain at 12 MHz
 - Cheaper than LNA
-- Noise factor not important for second amp
-- 14 dB gain at 12 MHz
+- Noise figure not a concern
+
 
 | Version |   Device   | Notes                                     |
 |---------|------------|-------------------------------------------|
@@ -227,12 +236,15 @@ Factors:
 
 Attenuator selected: [GAT-8+](https://www.minicircuits.com/pdfs/GAT-8+.pdf)
 
+**Purpose:** Modify the gain of the circuit to the desired level.
+
+**Design:** The attenuator is passive and simple to use, providing a specified amount of attenuation to the received signal so that the output of the circuit is as the desired level (~30 dB for version 4). If a different circuit gain is desired, a different attenuation value can be used. The attenuator is placed between the amplifiers so that the power level into the second amplifier is lower. At this point in the circuit, the power into the attenuator is less than 500 mW, so a high-power (and more expensive) attenuator is not required.
+
 Factors:
+- Attenuates the signal by a fixed amount (8 dB for version 4)
 - Rated for 0.5W, cheaper than higher power attenuators
-- Passive, simple
-- DC to 8 GHz
-- Low VSWR
-- Can be swapped with any other value with same footprint (all GAT model attenuators)
+- Passive component, simple design
+- Frequency: DC to 8 GHz
 
 Previous devices:
 
