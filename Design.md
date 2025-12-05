@@ -1,11 +1,4 @@
 # RF Components
-Give logic around why RF path is what it is. Show block diagram
-
-List all components with each:
-- Link to datasheet
-- Screencap of the circuit diagram
-- Explanation of the circuit diagram
-- List alternative parts
 
 <p align="center">
   <picture>
@@ -230,7 +223,7 @@ Design factors:
          height="217" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure 8:</b> Fixed Attenuator
+    Figure 8: Fixed Attenuator
   </div>
 </p>
 
@@ -256,7 +249,7 @@ Previous devices:
 | v4      | [GAT-8+](https://www.minicircuits.com/pdfs/GAT-8+.pdf) | Present device | 
 
 
-## RF probes
+## RF Test Points
 
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
@@ -269,10 +262,15 @@ Previous devices:
          height="236" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure 9:</b> RF probes
+    Figure 9: RF probes
   </div>
 </p>
 
+The RF test points are testing switches used to measure the RF signal at different points in the circuit. The device is a switch that redirects the RF signal through an RF probe when the probe is attached. The test points are mono-directional, so two devices are needed to measure the RF signal in both directions.
+
+Using these test points the RF characteristics of each individual device can be measured, allowing for easy circuit debugging.
+
+The probe required to use these test points is [MXHS83QE3000](https://www.digikey.ca/en/products/detail/murata-electronics/MXHS83QE3000/1775923).
 
 
 # Other Integrated Circuits
@@ -289,9 +287,22 @@ Previous devices:
          height="273" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure 10:</b> 5V regulator
+    Figure 10: 5V regulator
   </div>
 </p>
+
+**Purpose:** Convert the input 15V DC voltage to a usable 5V for the circuit devices.
+
+**Design:** A switching-mode voltage regulator was chosen as it is the most efficient option (as compared to linear voltage regulators). A detailed power budget was done before Version 2 to ensure this voltage regulator would provide enough power for the circuit: [Version 2.1 § Power Budget](Version-2#power-budget). The circuit schematic surrounding the voltage regulator is the typical application circuit described in the device's datasheet. Component values were selected following the design procedures outlined in the datasheet.
+
+
+Previous devices:
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1      | [uA7808, uA7805](https://www.ti.com/lit/ds/slvs056p/slvs056p.pdf)      | Linear regulator, inefficient |
+| v2 - v4 | [LM2597HVM-5.0/NOPB](https://www.ti.com/lit/ds/symlink/lm2597hv.pdf)   | Present device |
+
 
 
 ## Voltage inverter
@@ -307,9 +318,19 @@ Previous devices:
          height="232" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> -5V inverter
+    Figure 11: -5V inverter
   </div>
 </p>
+
+**Purpose:** Provide -5V supply voltage for RF switch.
+
+**Design:** Circuit layout and component selection was based on guidelines within the device's datasheet.
+
+Previous devices:
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1 - v4 | [MAX871EUK+T](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX870-MAX871.pdf) | Present device |
 
 ## TR Input
 
@@ -320,15 +341,24 @@ Previous devices:
          height="192" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <img alt="tr_pcb" 
-         src="https://github.com/user-attachments/assets/761d73c5-bd07-496e-aaef-9ab5d34300ee" 
+         src="https://github.com/user-attachments/assets/255460cc-39eb-4708-b9b0-ddda30165b58" 
          height="192" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> TR input 
+    Figure 12: TR input 
   </div>
 </p>
 
-Mention TR select pins also
+**Purpose:** Convert input differential logic signal to a single-ended signal used to control the RF switches.
+
+**Design:** Differential input is one of two options for TR signal input. If differential input is used, the TR select jumper must be set appropriately. The device has built-in ESD protection.
+
+Previous devices:
+
+| Version |   Device   | Notes                                     |
+|---------|------------|-------------------------------------------|
+| v1 - v2 | [SN75182D](https://www.ti.com/lit/ds/symlink/sn75182.pdf) | Deprecated |
+| v3 - v4 | [ISL3283EFHZ-T](https://www.renesas.com/en/document/dst/isl3280e-isl3281e-isl3282e-isl3283e-isl3284e-isl3285e-datasheet) | Present device |
 
 # Other Circuit Design
 ## Circuit Protection
@@ -344,23 +374,32 @@ Mention TR select pins also
          height="240" 
          style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
     <br>
-    <b>Figure ??:</b> -5V inverter
+    Figure 13: Circuit protection
   </div>
 </p>
 
-## LEDs
+The following devices were added to protect the circuit at the DC power input:
+- 500 mA fuse (F1): Protects against short circuits
+- TVS diode (D3): Protects against electrostatic discharge (ESD)
+- Mosfet (Q2): Protects against incorrect polarity connection of power and ground
 
-## Capacitors
-- DC blocking caps on the RF path
-- Bypass caps on the voltage lines
+## Debugging Assistance
+### LEDs
+On the PCB, there are two LED indicators for the state of the TR signal: one LED for TX mode, and one LED for RX mode.
 
-## Debugging Stuff
-- Test points
-- Short-circuit resistor pads, zero-ohm resistors
-- TR select jumper
+On the front panel of the enclosure, there are two LED indicators for the status of both +5 and -5 voltage supplies.
 
-# Connectors
-- SMA conns
-- Differential signal Molex connector
-- Power input
-- 
+### Test points
+There are DC test points to easily measure the DC voltage supplies and the TR logic signal.
+
+### Zero &Omega; resistors
+Zero &Omega; resistors are used in the circuit for two reasons:
+- Circuit isolation: zero &Omega; resistors on the RF path can be desoldered to easily isolate a section of the circuit from the rest of the RF path. These pads have reference Z?.
+- RF component bypassing: zero &Omega; resistor pads are present but unpopulated for all RF components (pads with S? reference). By adding a zero &Omega; resistor, specific RF components can be effectively removed from the RF path.
+
+### Manual TR select
+A TR override jumper allows the user to manually fix the TR logic (and state of the board) to either RX or TX mode. This is done by shorting the centre pin of the "TR Override" jumper to +5V or GND. This is useful for debugging, but the jumper must remain un-shorted for regular operation of the board.
+
+## Other
+- 2.2 &mu;F DC blocking capacitors, removing DC voltage from the RF path
+- 0.1 &mu;F bypass capacitor, removing AC transients from DC voltage supply lines
