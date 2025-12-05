@@ -77,7 +77,7 @@ Finally, RF test points were added to assist with circuit debugging. These "test
 Since the test points are directional, each RF device that you probe requires one test point on each end (input and output). This wasn't known until following revisions, so for v2.1 there is only one RF test point between each RF device. v2.2 and later all include the correct orientation of test points. Documentation is available [here](https://media.digikey.com/pdf/Data%20Sheets/Hirose%20PDFs/MS-156C.pdf).
 
 
-### Power
+### Power Budget
 A power budget was completed for version 2 to select the best possible power supply circuitry. Version 1 used linear voltage regulators to convert the 15V input voltage to 8V and 5V rails. This method works, but with the change to the amplifiers no longer requiring an 8V power rail, a more efficient system was needed. 
 
 For analysis and comparison purposes, a fixed 5V switching-mode power supply was selected: [LM2597HVM-5.0/NOPB](https://www.ti.com/lit/ds/symlink/lm2597hv.pdf). The following devices were compared for efficiency:
