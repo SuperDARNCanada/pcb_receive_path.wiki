@@ -127,6 +127,27 @@ Despite the extra cost to assemble the PCBs, factory assembly is cheaper as Elec
   Figure 6: Assembled RX path boards
 </p>
 
+### Enclosure
+The enclosures required some minor preparation ahead of use:
+- The extruded enclosure isn't pre-threaded, so the provided screws were used with a drill to thread the screw holes
+- The enclosure sizes vary slightly, so the PCBs all needed to be sanded down slightly on the sides to fit them in nicely to the enclosure
+- The front enclosure face PCB's mounting holes were drilled with a 82° countersink to better fit the screws
+
+### Cables
+The following cables were used for the Clyde River and Rankin Inlet installations. 
+
+**Power:** 20AWG red/black dual hook-up strand
+
+**Differential TR Signal:** 20AWG green and white hook-up strand. Spun them together using a drill to make the cable twisted-pair. The colours were chosed for consistency with the TR cabling within the transmitters.
+
+**RF:** Used the existing SMA cables at site
+
+### Connectors
+**Power:** Power Plug: [KLDX-PA-0202-A-LT](https://www.digikey.ca/en/products/detail/kycon-inc/KLDX-PA-0202-A-LT/9990091). The center conductor is soldered to the red wire of the power cable. A small piece of heat-shrink insulation is sealed around that connection before the black wire is soldered to the outer conductor of the power connector. Heat shrink insulation is used to cover up the connector fully. The black plastic sheath that comes with the power connector was not used.
+
+**Differential TR:** Molex connector: [1053071202](https://www.digikey.ca/en/products/detail/molex/1053071202/6131600). 20-22 AWG socket contacts were used with this connector. The were attached to the green/white twister-pair cable using the [Engineer PA-09 Connector Crimping Pliers](https://www.engineertools-jp.com/product-page/pa-09-connector-crimping-pliers) after stripping the cable. Special care was made that all connectors had the same colour on the same side of the connector.
+
+
 ## Testing
 To check that the boards are working correctly, using a VNA, verify the following:
 - During RX mode, S21 Log Mag (Gain) is ~30 dB
@@ -143,3 +164,63 @@ Using this method, the phase variance of a set of 20 RX path boards (taken from 
 
 
 # Installation
+## Within transmitter
+For the main array antennas, the receive path enclosures were all installed within their own respective transmitter. The connections for the receive path were as follows:
+- Power: connected to internal 15V rails of transmitter
+- TR: differential signal connected to internal TR contacts
+- RF in/out: replaced existing pre-amp connections
+
+For the SuperDARN Canada radar sites, we have two distinct models of transmitter: cabinet-style, and rackmount-style (drawer-style). Clyde River's transmitters are rackmount, and the installation is shown below in Figure 7.
+
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="cly_rxpath" 
+         src="https://github.com/user-attachments/assets/7d89f474-c956-44de-b42e-1e3bae83164f" 
+         height="500" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="cly_rxpath_2" 
+         src="https://github.com/user-attachments/assets/d3fd4383-c0b7-42be-a53f-76aadefbf1c1" 
+         height="500" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    Figure 7: Clyde River rackmount installation
+  </div>
+</p>
+
+Rankin Inlet's transmitters are cabinet-style, installation shown below in Figure 8.
+
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="rkn_rxpath" 
+         src="https://github.com/user-attachments/assets/985a37bb-15ac-4a72-9e4b-b169a564c9af" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="rkn_rxpath_2" 
+         src="https://github.com/user-attachments/assets/6f4d3b3e-7c9b-407a-8524-d9bd145888b5" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    Figure 8: Rankin Inlet cabinet installation
+  </div>
+</p>
+
+## Outside transmitter
+For the interferometer antennas, the receive path enclosures are installed on their own dedicated rackmount plate. They replaced the existing pre-amp design. The connections for the receive path are as follows:
+- Power: 15V DC power supply on the rackmount plate
+- TR: SMA connection from back of N200s
+- RF in/out: replaced existing pre-amp connections
+
+<p align="center">
+  <div align="center" style="display: inline-block; text-align: center;">
+    <img alt="intf_rxpath" 
+         src="https://github.com/user-attachments/assets/c44340aa-d743-46d8-8394-0ed41b4dcd65" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <img alt="intf_rxpath_2" 
+         src="https://github.com/user-attachments/assets/840c8149-b600-4c83-9e4a-da480cb05407" 
+         width="400" 
+         style="max-width: 100%; height: auto; vertical-align: top; margin: 5px;">
+    <br>
+    Figure 9: Interferometer pre-amp plate before/after
+  </div>
+</p>
