@@ -2,7 +2,7 @@
 
 1. [RF Components](#rf-components)
     1. [Limiter](#limiter)
-    2. [Low-pass Filter](#lowpass-filter)
+    2. [Low-pass Filter](#low-pass-filter)
     3. [RF Switch](#rf-switch)
     4. [Amplifier](#amplifier)
     5. [Attenuator](#attenuator)
