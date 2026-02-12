@@ -2,6 +2,8 @@
 1. [Existing RX Path](#existing-rx-path)
 2. [Motivations](#motivations)
 3. [Transmitter Interfacing](#transmitter-interfacing)
+    1. [RF Power](#rf-power)
+    2. [T/R Switching](#tr-switching)
 
 # Existing RX Path
 The receive path circuitry used at all SuperDARN Canada sites as of 2023 is shown below. This circuitry was installed alongside Borealis at all sites from 2019 to 2021. 
@@ -63,7 +65,7 @@ A solution will require additional circuit protection to ensure extreme conditio
 
 
 # Transmitter Interfacing
-## Power
+## RF Power
 In regular operation, the transmitters are calibrated to output an RF signal at 560 Vpp (~800 W or 59 dBm) from the transmitter. These 59 dBm pulses are directed via the HTPR and LPTR switches in the transmitter. When the transmitter is in transmit mode, the pulse is directed to the antenna, and when the transmitter is in receive mode, no pulse is sent, and the amplified noise is sent to a 50&Omega; load. 
 
 During transmit mode, some of the amplified pulses leak through both the HPTR and LPTR switches to the receive path. These switches provide approximately 80 dB of isolation, so of the 59 dBm pulse, only around -20 dBm of power is seen at the receive path input. Thus, the maximum power at the input of the receive path for the main array is -20 dBm.
