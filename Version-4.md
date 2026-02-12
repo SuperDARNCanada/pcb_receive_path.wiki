@@ -444,10 +444,10 @@ The newly installed RX path boards are shown below:
 
 **KiCad Project:** [v4.0](https://github.com/SuperDARNCanada/pcb_front_end/tree/v4.2)
 
-### Design
+## Design
 The only change in this revision was the input limiter; it was changed to the same device as the output limiter ([SMP1330-005LF](https://www.mouser.ca/datasheet/2/472/SMP1330_Series_200050N-3050077.pdf)). This was decided after completing the following limiter testing and analysis.
 
-#### Limiter Testing
+### Limiter Testing
 
 Test setup: Use the signal generator (AFG) of an oscilloscope to generate a maximum RF signal (12 dBm for our oscilloscope) into the limiter and compare the input/output waveforms
 
@@ -481,7 +481,7 @@ Things noticed from these tests:
 
 This analysis concludes that the input limiter chosen for v4.0 (CLA4610) doesn't limit enough, and allows too large a signal through in special circumstances. From the analysis, the output limiter (SMP1330) seems like it would work as the input limiter also.
 
-### Assembly and Testing
+## Testing
 The v4.2 board was ordered from Elecrow, instead of OshPark. The board was also ordered to be assembled by Elecrow, with all surface-mount components sourced and soldered onto the board by Elecrow. The price of this was much lower than purchasing the boards and components separately and assembling them ourselves in the lab. It took 2-3 weeks for Elecrow to assemble and ship the boards.
 
 Once we received the boards, the following assembly was done:
@@ -503,7 +503,7 @@ By taking a subset of the assembled boards, the 20-board sets for each site have
 These two sets of v4.2 RX path boards were installed at the Rankin Inlet and Clyde River radar sites in July 2025.
 
 
-## Final Schematics
+# Final Schematics
 
 ![receive_path_schematic_page-0001](https://github.com/user-attachments/assets/b89f9ddd-950c-4b6d-8fa0-a19a49783ebf)
 ![receive_path_schematic_page-0002](https://github.com/user-attachments/assets/98c00016-8000-4d5e-82af-bba33d744fa6)
