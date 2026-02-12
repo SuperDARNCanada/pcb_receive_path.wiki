@@ -66,9 +66,9 @@ A solution will require additional circuit protection to ensure extreme conditio
 ## Power
 In regular operation, the transmitters are calibrated to output an RF signal at 560 Vpp (~800 W or 59 dBm) from the transmitter. These 59 dBm pulses are directed via the HTPR and LPTR switches in the transmitter. When the transmitter is in transmit mode, the pulse is directed to the antenna, and when the transmitter is in receive mode, no pulse is sent, and the amplified noise is sent to a 50&Omega; load. 
 
-During transmit mode, some of the amplified pulses leak through both the HPTR and LPTR switches to the receive path. These switches provide approximately 80 dB of isolation, so of the 59 dBm pulse, only around -20 dBm of power is seen at the receive path input. Thus, the maximum power the low-noise amplifier of the receive path for the main array sees is -20 dBm. (TODO: Verify)
+During transmit mode, some of the amplified pulses leak through both the HPTR and LPTR switches to the receive path. These switches provide approximately 80 dB of isolation, so of the 59 dBm pulse, only around -20 dBm of power is seen at the receive path input. Thus, the maximum power at the input of the receive path for the main array is -20 dBm.
 
-For the interferometer array, there is no HPTR or LPTR to provide protection from the transmitted pulse; however, the transmitted pulse is also not within the same RF circuitry as the interferometer's low-noise amplifiers. In this case, with no HTPR or LPTR for isolation, during transmission, the LNA sees a max power of +3 dBm. (TODO verify). This power level is due to back-lobe transmission from the main array to the interferometer array.
+For the interferometer array, there is no HPTR or LPTR to provide protection from the transmitted pulse; however, the transmitted pulse is also not within the same RF circuitry as the interferometer's low-noise amplifiers. In this case, with no HTPR or LPTR for isolation, during transmission, the maximum power at input of the receive path for the interferometer array is +3 dBm. This power is due to direct transmission from the main array to the interferometer array.
 
 
 ## T/R Switching
