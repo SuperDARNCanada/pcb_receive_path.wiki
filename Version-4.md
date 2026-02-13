@@ -1,10 +1,16 @@
-# Version 4
+# Table of Contents
 
-- [Overview](#overview)
-- [Version 4.0](#version-40)
-- [Version 4.1](#version-41)
-- [Version 4.2](#version-42)
-- [Final Schematics](#final-schematics)
+1. [Overview](#overview)
+2. [Version 4.0](#version-40)
+    1. [Design](#design)
+    2. [Testing](#testing)
+3. [Version 4.1](#version-41)
+    1. [Design](#design-1)
+    2. [Testing](#testing-1)
+4. [Version 4.2](#version-42)
+    1. [Design](#design-2)
+    2. [Testing](#testing-2)
+5. [Final Schematics](#final-schematics)
 
 
 # Overview
