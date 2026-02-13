@@ -1,11 +1,16 @@
-# Version 2
+# Table of Contents
 
-- [Overview](#overview)
-- [Version 2.1](#version-21)
-- [Version 2.2](#version-22)
-- [Version 2.3](#version-23)
-- [Final Schematics](#final-schematics)
-
+1. [Overview](#overview)
+2. [Version 2.1](#version-21)
+    1. [Design](#design)
+    2. [Testing](#testing)
+3. [Version 2.2](#version-22)
+    1. [Design](#design-1)
+    2. [Testing](#testing-1)
+4. [Version 2.3](#version-23)
+    1. [Design](#design-2)
+    2. [Testing](#testing-2)
+5. [Final Schematics](#final-schematics)
 
 # Overview
 <p align="center">
