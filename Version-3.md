@@ -1,9 +1,9 @@
 # Version 3
 
-- [Overview](#overview)
-- [Design](#design)
-- [Testing](#testing)
-- [Final Schematics](#final-schematics)
+1. [Overview](#overview)
+2. [Design](#design)
+3. [Testing](#testing)
+4. [Final Schematics](#final-schematics)
 
 # Overview
 
