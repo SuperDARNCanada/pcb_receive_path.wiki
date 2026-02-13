@@ -1,3 +1,17 @@
+# Table of Contents
+1. [Datasheet](#datasheet)
+    1. [Overview](#overview)
+    2. [Inputs/Outputs](#inputsoutputs)
+    3. [Electrical Specifications](#electrical-specifications)
+    4. [RF Characteristic Plots](#rf-characteristic-plots)
+2. [Assembly](#assembly)
+    1. [Assembling the PCB](#assembling-the-pcb)
+    2. [Enclosure and Peripherals](#enclosure-and-peripherals)
+    3. [Testing](#testing)
+3. [Installation](#installation)
+    1. [Within transmitter](#within-transmitter)
+    2. [Outside transmitter](#outside-transmitter)
+
 # Datasheet
 ## Overview
 The SuperDARN Canada receive path amplification circuitry. This device is used to condition the received signal from the antenna by amplifying and filtering the signal. The circuit is designed to work with the pulsed radar system, where the received signal is only amplified when the radar is receiving (RX mode), and suppress the signal when the radar is transmitting (TX mode). Additionally, circuitry protects the circuit against high-power inputs and ensures devices operate within their limits.
