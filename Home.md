@@ -19,7 +19,7 @@ Datasheet specifications of the receive path circuit and instructions for assemb
     1. [Overview](Usage#overview)
     2. [Inputs/Outputs](Usage#inputsoutputs)
     3. [Electrical Specifications](Usage#electrical-specifications)
-    4. [[RF Characteristic Plots|Usage#rf-characteristic-plots]]
+    4. [[ RF Characteristic Plots | Usage#rf-characteristic-plots ]]
 2. [Assembly](Usage#assembly)
     1. [Assembling the PCB](Usage#assembling-the-pcb)
     2. [Enclosure and Peripherals](./Usage#enclosure-and-peripherals)
