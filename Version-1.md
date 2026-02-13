@@ -1,5 +1,11 @@
-# Version 1
+# Table of Contents
 
+1. [Overview](#overview)
+2. [Design](#design)
+3. [Testing](#testing)
+4. [Final Schematics](#final-schematics)
+
+# Overview
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a5fdbb09-49d9-4da9-a930-bdcdcd23c973">
@@ -9,7 +15,6 @@
   Figure 1: RX Path v1 Flowchart
 </p>
 
-## Renders
 <p align="center">
   <div align="center" style="display: inline-block; text-align: center;">
     <img alt="render_v1_front" 
@@ -25,10 +30,10 @@
   </div>
 </p>
 
-## Design
+# Design
 The first iteration of the receive path board was designed in April 2023. The purpose of this board was to replicate the function of the pre-amp plate circuitry within a printed circuit board (PCB). 
 
-### RF Components
+## RF Components
 
 The RF components of this board are: 
 - **Limiter**: [RLM-521-2WL+](https://www.minicircuits.com/pdfs/RLM-521-2WL+.pdf)
@@ -40,7 +45,7 @@ The RF components of this board are:
 
 All of these components are basically surface-mount equivalents of the individual components on the pre-amp plate. 
 
-### Power Supply
+## Power Supply
 Since the RX boxes will likely be placed within the transmitters, it is convenient to use the transmitters' 15 V power rails. To do this, a voltage regulator is required to drop the 15 V to a usable 8 V and 5 V. For this initial revision, two linear voltage regulators were selected:
 - A fixed 8 V linear regulator, converting the 15 V input to 8 V. Powers the low-noise amplifier.
 - A fixed 5 V linear regulator, converting the 8 V input to 5 V. Powers the differential receiver and switch.
@@ -51,13 +56,13 @@ The RF switch requires +5 V and -5 V to operate. To get a -5 V line, a [MAX871EU
 
 All capacitors surrounding the power supply chips were selected based on the respective chip datasheets.
 
-### T/R Input
+## T/R Input
 To receive a differential T/R signal input for controlling the RF switch, the SN75182D differential receiver was used. This is the same chip used to input the T/R signal on the AGC board within the transmitter. The circuitry surrounding the chip was copied from the AGC board schematics. 
 
-### Circuit Protection
+## Circuit Protection
 A 500 mA fuse was added to the 15 V input to the board.
 
-### Board Layout
+## Board Layout
 The PCB was laid out so the RF components and power/signal components were separated as much as possible. The two sections were divided with a via fence to minimize noise travelling between the two sides.
 
 The board was designed for the 2-layer prototype board from Osh-park. For this board, the signal and ground plane separation is small, so the 50&Omega; trace width is 2.7 mm. This is very wide, so to connect to the small pads, tapering was done as best as possible. 
@@ -67,7 +72,7 @@ Notes on the design:
 - Placing ground vias directly on pads makes it very slow to heat up these pads, as they are directly connected to the bottom ground plane (a very large heat sink)
 - The I/O pin holes selected were too small - they should have been the 2.54 mm standard pin holes. 
 
-## Testing
+# Testing
 
 <p align="center">
   <img width="600" alt="RX Path v1 assembled" src="https://github.com/user-attachments/assets/fbf06a84-3989-42a7-89d3-57a4ceb6635f">
@@ -86,7 +91,7 @@ Overall testing results:
 
 Testing photos and data are available here: [rxpath_design/v1.1/](https://drive.google.com/drive/folders/1ZVrZsCS5s_R6b58bAq49WH6KnkWJjXdE?usp=sharing)
 
-### Testing steps
+## Testing steps
 Specific testing steps taken:
 - All components were hand-soldered onto the board. Thus, as each of the smallest components was soldered on, each connection was tested and verified using a multimeter.
 - Power regulators and differential signal inputs were tested first using the test points. If they didn't work, the soldering was inspected, and any issues were fixed. 
@@ -103,7 +108,7 @@ Specific testing steps taken:
   - Isolation: ~58 dB
   - VSWR: < 1.4
 
-## Schematic
+# Final Schematics
 
 ![receive_path_schematic_v1 1_page-0001](https://github.com/user-attachments/assets/af205935-9eb5-42c1-8db9-214f326f8e86)
 
