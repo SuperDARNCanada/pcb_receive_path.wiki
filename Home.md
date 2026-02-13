@@ -64,9 +64,10 @@ Detailed design breakdown of each component within the receive path circuit.
 
 ### [Version 1](Version-1)
 
-1. [Design](Version-1#design)
-2. [Testing](Version-1#testing)
-3. [Schematic](Version-1#schematic)
+1. [Overview](Version-1#overview)
+2. [Design](Version-1#design)
+3. [Testing](Version-1#testing)
+4. [Final Schematics](Version-1#final-schematics)
 
 ### [Version 2](Version-2)
 
